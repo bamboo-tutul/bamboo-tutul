@@ -1,0 +1,814 @@
+/* Palet Warna Tema: Warm, Cozy & Chill with Nature */
+:root {
+  --bg-cream: #FAF7F2;
+  --nav-surface: #F5EFE6;
+  --border-sand: #E5DDD0;
+  --text-wood: #3B3127;
+  --text-muted-wood: #736556;
+  --accent-bamboo: #557153;
+  --accent-terracotta: #C86D51;
+  --search-bg: #EBE3D5;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-wood);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   NAVBAR BAMBOO STUDIO
+   ========================================= */
+.bamboo-navbar {
+  background-color: var(--nav-surface);
+  border-bottom: 1px solid var(--border-sand);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.25s ease;
+}
+
+.brand-logo-sm {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.navbar-brand:hover .brand-logo {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--text-wood);
+  letter-spacing: -0.02em;
+}
+
+.bamboo-navbar .nav-link {
+  color: var(--text-wood);
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 0.5rem 0.9rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.bamboo-navbar .nav-link:hover,
+.bamboo-navbar .nav-link.active {
+  color: var(--accent-bamboo);
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .bamboo-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--accent-bamboo);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    border-radius: 2px;
+  }
+
+  .bamboo-navbar .nav-link:hover::after,
+  .bamboo-navbar .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+
+.bamboo-search {
+  background-color: var(--search-bg);
+  border-radius: 50px;
+  padding: 0.18rem 0.75rem;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  width: 230px;
+}
+
+.bamboo-search:focus-within {
+  background-color: #FFFFFF;
+  border-color: var(--accent-bamboo);
+  box-shadow: 0 0 0 3px rgba(85, 113, 83, 0.12);
+}
+
+.bamboo-search .form-control {
+  font-size: 0.875rem;
+  color: var(--text-wood);
+}
+
+.bamboo-search .form-control::placeholder {
+  color: var(--text-muted-wood);
+}
+
+.bamboo-search .input-group-text {
+  color: var(--text-muted-wood);
+}
+
+/* Offcanvas Mobile */
+.bamboo-offcanvas,
+.bamboo-offcanvas .offcanvas-body {
+  background-color: transparent !important;
+}
+
+@media (max-width: 991.98px) {
+  .bamboo-offcanvas {
+    background-color: var(--bg-cream) !important;
+    color: var(--text-wood);
+    height: 100vh;
+    height: 100dvh;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .bamboo-offcanvas .offcanvas-header {
+    background-color: var(--nav-surface);
+    border-bottom: 1px solid var(--border-sand) !important;
+    padding: 0.85rem 1.25rem;
+  }
+
+  .bamboo-offcanvas .offcanvas-body {
+    background-color: var(--bg-cream) !important;
+    padding: 1.25rem;
+  }
+
+  .bamboo-search {
+    width: 100%;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .bamboo-navbar .nav-link {
+    font-size: 1.05rem;
+    padding: 0.9rem 0.25rem;
+    border-bottom: 1px solid var(--border-sand);
+  }
+}
+
+/* =========================================
+   FULL-PAGE HERO CAROUSEL (Artistic & Airy)
+   ========================================= */
+.bamboo-hero-full {
+  width: 100%;
+  position: relative;
+}
+
+/* Kanvas penuh setinggi layar dikurangi tinggi navbar */
+.hero-slide-canvas {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 64px);
+  height: calc(100dvh - 64px);
+  min-height: 520px;
+  max-height: 820px;
+  overflow: hidden;
+  background-color: #2A241E;
+}
+
+/* Gambar produk full-bleed dengan efek zoom organik pelan */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  transition: transform 6s ease-out;
+}
+
+.carousel-item.active .hero-bg-img {
+  transform: scale(1);
+}
+
+/* Gradasi suasana halus (bukan kotak) agar teks terbaca nyaman di atas foto apapun */
+.hero-soft-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 23, 18, 0.62) 0%,
+    rgba(28, 23, 18, 0.28) 48%,
+    rgba(28, 23, 18, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Posisi Teks Melayang di Sisi Kiri (Persis Proporsi Referensi) */
+.hero-floating-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 500px;
+  padding-left: 2.5rem;
+  color: #FAF7F2;
+}
+
+/* Tipografi Ringan, Bersih, dan Tidak Kaku */
+.hero-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(250, 247, 242, 0.88);
+}
+
+.hero-heading {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.hero-subheadline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hero-caption {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(250, 247, 242, 0.8);
+}
+
+/* Tombol Kapsul Putih Hangat (Ala Referensi Xiaomi) */
+.bamboo-pill-cta {
+  background-color: #FAF7F2;
+  color: var(--text-wood);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.6rem;
+  border-radius: 50px;
+  border: none;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bamboo-pill-cta:hover {
+  background-color: #FFFFFF;
+  color: var(--accent-bamboo);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Tombol Panah Transparan Minimalis di Tepi */
+.bamboo-edge-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.65;
+  transition: all 0.25s ease;
+}
+
+.bamboo-edge-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+.carousel-control-prev.bamboo-edge-arrow {
+  left: 20px;
+}
+
+.carousel-control-next.bamboo-edge-arrow {
+  right: 20px;
+}
+
+/* Indikator Garis Panjang Tipis di Bawah (Persis Gaya Referensi) */
+.bamboo-line-indicators {
+  margin-bottom: 1.5rem;
+  gap: 8px;
+}
+
+.bamboo-line-indicators [data-bs-target] {
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: none;
+  margin: 0;
+  transition: background-color 0.3s ease;
+}
+
+.bamboo-line-indicators .active {
+  background-color: var(--accent-terracotta);
+}
+
+/* Penyesuaian Responsif di Layar Android / iOS */
+@media (max-width: 991.98px) {
+  .hero-soft-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 23, 18, 0.15) 0%,
+      rgba(28, 23, 18, 0.45) 55%,
+      rgba(28, 23, 18, 0.78) 100%
+    );
+  }
+
+  .hero-floating-content {
+    justify-content: flex-end;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-bottom: 4.2rem;
+    max-width: 100%;
+  }
+
+  .carousel-control-prev.bamboo-edge-arrow {
+    left: 10px;
+  }
+
+  .carousel-control-next.bamboo-edge-arrow {
+    right: 10px;
+  }
+
+  .bamboo-line-indicators [data-bs-target] {
+    width: 32px;
+  }
+}
+
+/* Etalase Rekomendasj */
+.bamboo-showcase-section {
+  background-color: var(--bg-cream);
+}
+
+.showcase-subtitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-bamboo);
+}
+
+.showcase-main-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  color: var(--text-wood);
+  letter-spacing: -0.02em;
+}
+
+/* Item Produk yang Berfungsi sebagai Link/Button Penuh */
+.showcase-item {
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 5rem;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+/* Bingkai Gambar Organik Tanpa Kotak Kaku */
+.showcase-img-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--search-bg);
+}
+
+.showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-item:hover .showcase-img {
+  transform: scale(1.04);
+}
+
+/* Area Teks Deskripsi */
+.showcase-text-area {
+  padding: 0 0.5rem;
+}
+
+@media (min-width: 992px) {
+  .showcase-text-area {
+    padding: 0 1.5rem;
+  }
+}
+
+.showcase-category {
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.4rem;
+}
+
+.showcase-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--text-wood);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+  transition: color 0.25s ease;
+}
+
+.showcase-item:hover .showcase-title {
+  color: var(--accent-bamboo);
+}
+
+.showcase-price {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--text-muted-wood);
+  margin-bottom: 1.1rem;
+}
+
+/* Efek Deskripsi Terpotong dengan Fade/Blur Halus di Bagian Bawah */
+.showcase-desc-fade {
+  position: relative;
+  max-height: 6.2em; /* Menampilkan sekitar 3.5 baris teks lalu terpotong halus */
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-muted-wood);
+  margin-bottom: 1.1rem;
+}
+
+.showcase-desc-fade p {
+  margin-bottom: 0;
+}
+
+.showcase-desc-fade::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.8em;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 247, 242, 0) 0%,
+    rgba(250, 247, 242, 0.78) 60%,
+    var(--bg-cream) 100%
+  );
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+}
+
+/* Indikator Aksi Minimalis */
+.showcase-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--accent-bamboo);
+  transition: gap 0.25s ease;
+}
+
+.showcase-item:hover .showcase-cta-link {
+  gap: 11px;
+}
+
+@media (max-width: 991.98px) {
+  .showcase-item {
+    margin-bottom: 3.75rem;
+  }
+}
+
+/* Lokasi workshop */
+.bamboo-location-section {
+  background-color: var(--nav-surface);
+  border-top: 1px solid var(--border-sand);
+}
+
+.location-lead {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-muted-wood);
+}
+
+.location-icon {
+  color: var(--accent-bamboo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-wood);
+  margin-bottom: 0.15rem;
+}
+
+.location-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text-muted-wood);
+}
+
+/* Tombol Aksi Lokasi */
+.bamboo-location-btn-primary {
+  background-color: var(--accent-bamboo);
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 50px;
+  border: 1px solid var(--accent-bamboo);
+  transition: all 0.25s ease;
+}
+
+.bamboo-location-btn-primary:hover {
+  background-color: #445B42;
+  border-color: #445B42;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.bamboo-location-btn-outline {
+  background-color: transparent;
+  color: var(--text-wood);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-sand);
+  transition: all 0.25s ease;
+}
+
+.bamboo-location-btn-outline:hover {
+  background-color: var(--bg-cream);
+  color: var(--accent-bamboo);
+  border-color: var(--accent-bamboo);
+}
+
+/* Bingkai Peta Interaktif dengan Sudut Lembut & Nuansa Hangat */
+.location-map-frame {
+  width: 100%;
+  height: 380px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-sand);
+  background-color: var(--search-bg);
+}
+
+.location-map-frame iframe {
+  filter: sepia(12%) saturate(90%) contrast(96%);
+  transition: filter 0.3s ease;
+}
+
+.location-map-frame:hover iframe {
+  filter: none;
+}
+
+@media (max-width: 991.98px) {
+  .location-map-frame {
+    height: 300px;
+  }
+}
+/* footer  */
+.bamboo-footer {
+  background-color: #3B3127;
+  color: #FAF7F2;
+}
+
+.footer-brand-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  color: #FAF7F2;
+  letter-spacing: -0.02em;
+}
+
+/* Navigasi Sejajar di Tengah */
+.footer-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-nav-list a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: rgba(250, 247, 242, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-nav-list a:hover {
+  color: #FFFFFF;
+}
+
+/* Tombol Ikon Ramping di Kanan */
+.footer-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(250, 247, 242, 0.08);
+  border: 1px solid rgba(250, 247, 242, 0.16);
+  color: #FAF7F2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.footer-social-btn:hover {
+  background-color: var(--accent-bamboo);
+  border-color: var(--accent-bamboo);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Garis Pemisah Halus & Copyright */
+.footer-bottom {
+  border-top: 1px solid rgba(250, 247, 242, 0.1);
+}
+
+.footer-copy {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(250, 247, 242, 0.52);
+}
+
+
+/* Katalog */
+.editorial-catalog-section {
+  background-color: var(--bg-cream);
+  min-height: 75vh;
+}
+
+.editorial-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted-wood);
+}
+
+.editorial-main-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  color: var(--text-wood);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.editorial-main-title em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Tombol Kotak Bergaris Tipis di Kanan Header */
+.editorial-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid rgba(59, 49, 39, 0.35);
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-wood);
+  text-decoration: none;
+  background-color: transparent;
+  transition: all 0.25s ease;
+}
+
+.editorial-outline-btn:hover {
+  background-color: var(--text-wood);
+  border-color: var(--text-wood);
+  color: var(--bg-cream);
+}
+
+/* Notifikasi Hasil Pencarian Minimalis */
+.editorial-search-note {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-muted-wood);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.editorial-reset-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-terracotta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Kartu Produk Editorial */
+.editorial-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Bingkai Foto Proporsi Vertikal Lembut dengan Sudut Tegas (4px) */
+.editorial-img-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--search-bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card:hover .editorial-img {
+  transform: scale(1.04);
+}
+
+/* Kotak Nomor Urut 01, 02, 03 di Pojok Kiri Atas */
+.editorial-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background-color: rgba(250, 247, 242, 0.92);
+  color: var(--text-wood);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.45rem;
+  border-radius: 2px;
+}
+
+/* Tipografi Nama Karya (Kiri) & Harga (Kanan) */
+.editorial-item-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--text-wood);
+  line-height: 1.25;
+  transition: color 0.2s ease;
+}
+
+.editorial-card:hover .editorial-item-title {
+  color: var(--accent-bamboo);
+}
+
+.editorial-item-price {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--text-wood);
+  white-space: nowrap;
+}
+
+.editorial-item-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted-wood);
+  margin-top: 0.25rem;
+}
