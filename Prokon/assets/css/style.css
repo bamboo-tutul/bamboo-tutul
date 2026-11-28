@@ -17,9 +17,7 @@ body {
   overflow-x: hidden;
 }
 
-/* =========================================
-   NAVBAR BAMBOO STUDIO
-   ========================================= */
+/* Navbar */
 .bamboo-navbar {
   background-color: var(--nav-surface);
   border-bottom: 1px solid var(--border-sand);
@@ -156,9 +154,7 @@ body {
   }
 }
 
-/* =========================================
-   FULL-PAGE HERO CAROUSEL (Artistic & Airy)
-   ========================================= */
+/* Carrousel */
 .bamboo-hero-full {
   width: 100%;
   position: relative;
@@ -811,4 +807,32 @@ body {
   text-transform: uppercase;
   color: var(--text-muted-wood);
   margin-top: 0.25rem;
+}
+
+/* Layar Mobile (< 576px) */
+@media (max-width: 575.98px) {
+  .editorial-index {
+    top: 8px;
+    left: 8px;
+    font-size: 0.62rem;
+    padding: 0.2rem 0.38rem;
+  }
+
+  .editorial-meta .d-flex {
+    flex-direction: column;
+    gap: 2px !important;
+  }
+
+  .editorial-item-title {
+    font-size: 1.05rem;
+  }
+
+  .editorial-item-price {
+    font-size: 0.92rem;
+  }
+
+  .editorial-item-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
 }
