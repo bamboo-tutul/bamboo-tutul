@@ -1,11 +1,12 @@
 (() => {
   const products = window.BAMBOO_PRODUCTS;
+  const siteConfig = window.BAMBOO_SITE_CONFIG;
   const storageKey = 'bamboo-studio-cart';
   const feedback = document.createElement('p');
   let storageWarning = '';
 
-  if (!products) {
-    console.error('Data produk Bamboo Studio belum dimuat; fitur keranjang tidak dapat dijalankan.');
+  if (!products || !siteConfig || !siteConfig.whatsappNumber) {
+    console.error('Data produk atau konfigurasi situs Bamboo Studio belum dimuat; fitur keranjang tidak dapat dijalankan.');
     return;
   }
 
@@ -110,9 +111,9 @@
 
   function buildCheckoutMessage() {
     const lines = [
-      'Yth. Tim Bamboo Studio,',
+      `Halo ${siteConfig.brandName}!`,
       '',
-      'Saya bermaksud melakukan pemesanan dengan rincian berikut:'
+      'Saya mau pesan produk berikut ya:'
     ];
     let subtotal = 0;
 
@@ -125,10 +126,9 @@
 
     lines.push(
       '',
-      `Subtotal sementara: ${formatPrice(subtotal)}`,
+      `Subtotal: ${formatPrice(subtotal)}`,
       '',
-      'Mohon konfirmasi ketersediaan produk, biaya pengiriman, dan tahapan pembayaran.',
-      'Terima kasih.'
+      'Boleh info ketersediaan produk dan ongkirnya ya? Makasih!'
     );
     return lines.join('\n');
   }
@@ -190,7 +190,7 @@
     });
 
     totalElement.textContent = formatPrice(subtotal);
-    checkout.href = `https://wa.me/${window.BAMBOO_WHATSAPP}?text=${encodeURIComponent(buildCheckoutMessage())}`;
+    checkout.href = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(buildCheckoutMessage())}`;
     checkout.removeAttribute('aria-disabled');
     feedback.textContent = storageWarning;
   }
