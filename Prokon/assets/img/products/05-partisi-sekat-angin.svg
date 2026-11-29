@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f0e7dc"/><stop offset="1" stop-color="#ddcfbd"/></linearGradient><linearGradient id="bamboo" x2="1" y2="1"><stop stop-color="#d1a96e"/><stop offset="1" stop-color="#936841"/></linearGradient></defs>
+  <rect width="1200" height="1000" fill="url(#wall)"/><path d="M0 790H1200V1000H0Z" fill="#c6ad90"/><rect x="70" y="105" width="260" height="420" rx="130" fill="#e5d6c3"/>
+  <ellipse cx="635" cy="835" rx="420" ry="42" fill="#433526" opacity=".17"/>
+  <g stroke="#705033" stroke-width="10">
+    <rect x="245" y="220" width="250" height="560" rx="10" fill="url(#bamboo)"/>
+    <rect x="500" y="205" width="250" height="575" rx="10" fill="url(#bamboo)"/>
+    <rect x="755" y="220" width="250" height="560" rx="10" fill="url(#bamboo)"/>
+  </g>
+  <g fill="none" stroke="#e3c28d" stroke-width="12">
+    <path d="M255 280L485 430M255 380L485 530M255 480L485 630M255 580L485 730M485 280L255 430M485 380L255 530M485 480L255 630M485 580L255 730"/>
+    <path d="M510 265L740 415M510 365L740 515M510 465L740 615M510 565L740 715M740 265L510 415M740 365L510 515M740 465L510 615M740 565L510 715"/>
+    <path d="M765 280L995 430M765 380L995 530M765 480L995 630M765 580L995 730M995 280L765 430M995 380L765 530M995 480L765 630M995 580L765 730"/>
+  </g>
+  <path d="M490 240V770M745 230V770" stroke="#5d422c" stroke-width="12"/>
+</svg>

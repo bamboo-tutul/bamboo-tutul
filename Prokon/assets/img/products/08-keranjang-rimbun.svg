@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#efe5d8"/><stop offset="1" stop-color="#d9c9b5"/></linearGradient><linearGradient id="basket" x2="1" y2="1"><stop stop-color="#c69a62"/><stop offset="1" stop-color="#875c36"/></linearGradient></defs>
+  <rect width="1200" height="1000" fill="url(#wall)"/><path d="M0 775H1200V1000H0Z" fill="#c6ad8e"/><rect x="100" y="145" width="245" height="430" rx="120" fill="#e5d6c3"/>
+  <ellipse cx="625" cy="830" rx="290" ry="40" fill="#463729" opacity=".17"/>
+  <path d="M425 430Q600 390 775 430L735 735Q600 800 465 735Z" fill="url(#basket)" stroke="#69482d" stroke-width="14"/>
+  <path d="M450 460Q600 500 750 460M445 515Q600 555 745 515M438 570Q600 610 738 570M430 625Q600 665 730 625M425 680Q600 720 725 680" fill="none" stroke="#e3bd82" stroke-width="14"/>
+  <path d="M465 430L480 745M515 420L530 765M565 415L580 775M615 415L620 775M665 420L660 765M715 430L700 745" fill="none" stroke="#714a2c" stroke-width="11"/>
+  <path d="M480 435Q485 295 600 295Q715 295 720 435" fill="none" stroke="#815a35" stroke-width="28"/>
+  <path d="M492 430Q500 325 600 325Q700 325 708 430" fill="none" stroke="#d5aa6b" stroke-width="12"/>
+  <path d="M820 735Q845 630 900 620Q930 710 860 770M855 750Q920 665 980 690Q960 760 880 785" fill="#78866b"/>
+</svg>

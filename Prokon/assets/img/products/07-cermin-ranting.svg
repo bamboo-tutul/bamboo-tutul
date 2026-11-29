@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f1e8dc"/><stop offset="1" stop-color="#ddcebb"/></linearGradient><radialGradient id="mirror"><stop stop-color="#dae0d8"/><stop offset=".8" stop-color="#9ca99e"/><stop offset="1" stop-color="#728174"/></radialGradient></defs>
+  <rect width="1200" height="1000" fill="url(#wall)"/><path d="M0 785H1200V1000H0Z" fill="#c7ad8e"/><rect x="100" y="140" width="210" height="420" rx="100" fill="#e5d8c7"/>
+  <ellipse cx="630" cy="820" rx="270" ry="36" fill="#463729" opacity=".14"/>
+  <circle cx="625" cy="465" r="285" fill="#815b36"/><circle cx="625" cy="465" r="250" fill="#c59b63"/><circle cx="625" cy="465" r="205" fill="url(#mirror)" stroke="#7c5938" stroke-width="8"/>
+  <g stroke="#e1bd83" stroke-width="14" stroke-linecap="round">
+    <path d="M625 182V255M625 675V748M342 465H415M835 465H908M425 265L477 317M773 613L825 665M825 265L773 317M477 613L425 665"/>
+    <path d="M520 195L548 267M702 663L730 735M355 360L427 388M823 542L895 570M735 195L702 267M548 663L520 735M895 360L823 388M427 542L355 570"/>
+  </g>
+  <path d="M520 365Q610 300 720 345M505 420Q620 360 755 415" fill="none" stroke="#e8eee8" stroke-width="12" opacity=".6"/>
+  <path d="M165 710Q205 620 250 710V785H165ZM180 700Q140 620 135 565M225 700Q275 625 290 570" fill="none" stroke="#68775f" stroke-width="15"/>
+</svg>

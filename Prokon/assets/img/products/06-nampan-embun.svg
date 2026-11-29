@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f0e7dc"/><stop offset="1" stop-color="#d8c9b6"/></linearGradient><linearGradient id="reed" x2="0" y2="1"><stop stop-color="#c89d64"/><stop offset="1" stop-color="#91653b"/></linearGradient></defs>
+  <rect width="1200" height="1000" fill="url(#wall)"/><path d="M0 760H1200V1000H0Z" fill="#c7ad8e"/><ellipse cx="600" cy="800" rx="390" ry="42" fill="#493827" opacity=".17"/>
+  <ellipse cx="600" cy="560" rx="360" ry="220" fill="#825a34" stroke="#68472d" stroke-width="18"/>
+  <ellipse cx="600" cy="540" rx="330" ry="190" fill="url(#reed)" stroke="#dfb67a" stroke-width="14"/>
+  <g fill="none" stroke="#e4c28d" stroke-width="12">
+    <ellipse cx="600" cy="540" rx="290" ry="155"/><ellipse cx="600" cy="540" rx="245" ry="125"/><ellipse cx="600" cy="540" rx="195" ry="95"/><ellipse cx="600" cy="540" rx="145" ry="68"/><ellipse cx="600" cy="540" rx="95" ry="42"/>
+    <path d="M300 480Q600 550 900 480M285 530Q600 600 915 530M300 580Q600 650 900 580M350 630Q600 690 850 630"/>
+  </g>
+  <path d="M445 518Q470 430 530 455L550 515ZM675 525Q715 430 770 470L760 545Z" fill="#d39a66" opacity=".9"/>
+  <circle cx="492" cy="482" r="12" fill="#f0d7ae"/><circle cx="735" cy="485" r="13" fill="#f0d7ae"/>
+</svg>
