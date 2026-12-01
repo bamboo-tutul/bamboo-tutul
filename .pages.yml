@@ -1,31 +1,34 @@
 # Konfigurasi admin Pages CMS (https://pagescms.org) untuk situs Bamboo Tutul.
-# Semua path relatif terhadap root repo; situs sendiri ada di folder public/.
+# Semua isi yang diedit admin ada di folder content/. Saat deploy, scripts/build-data.mjs
+# menyusunnya menjadi public/data/products.json dan public/data/site.json yang dibaca situs.
 
 media:
-  - name: produk
+  - name: foto-produk
     label: Foto produk
+    icon: Image01
     input: public/assets/img/products
     output: assets/img/products
     extensions: [jpg, jpeg, png, webp]
     rename: safe
-  - name: hero
-    label: Gambar hero beranda
+  - name: foto-hero
+    label: Foto slide beranda
+    icon: Image02
     input: public/assets/img/hero
     output: assets/img/hero
     extensions: [jpg, jpeg, png, webp]
     rename: safe
 
 content:
+  # ---------------------------------------------------------------- PRODUK
   - name: produk
     label: Produk
+    icon: ShoppingBag01
     type: collection
     path: content/products
     format: json
-    # Nama file = slug (alamat halaman produk), dibuat dari nama produk saat pertama kali disimpan
+    # Nama file = alamat halaman produk, dibuat otomatis dari nama produk saat pertama kali disimpan
     # dan tidak berubah walau nama produk diedit, agar tautan dan keranjang pembeli tetap aman.
-    filename:
-      template: '{primary}.json'
-      field: create
+    filename: '{primary}.json'
     view:
       fields: [name, price, category, featured, order]
       primary: name
@@ -41,44 +44,50 @@ content:
         required: true
       - name: image
         label: Foto produk
-        description: JPG/PNG/WebP, lebar sekitar 1200px, ukuran di bawah 300 KB.
+        description: Klik untuk memilih foto yang sudah ada atau mengunggah foto baru dari komputer/HP. Format JPG, PNG, atau WebP, sebaiknya di bawah 300 KB.
         type: image
         options:
-          media: produk
+          media: foto-produk
       - name: price
-        label: Harga (Rupiah)
-        description: Angka saja tanpa titik, contoh 345000. Jika produk punya pilihan varian, harga diambil dari varian.
+        label: Harga (Rp)
+        description: Tulis angka saja tanpa titik, contoh 345000. Jika produk punya varian di bawah, harga diambil dari varian.
         type: number
-      - name: category
-        label: Kategori
-        description: Tampil di etalase beranda, contoh "Perabotan".
-        type: string
+        options:
+          min: 0
       - name: material
-        label: Material
+        label: Bahan / material
         description: Contoh "Anyaman tangan · Bambu alami".
         type: string
       - name: description
         label: Deskripsi
         type: text
+      - name: category
+        label: Kategori
+        description: Tampil di atas nama produk pada etalase beranda, contoh "Perabotan".
+        type: string
       - name: featured
-        label: Tampilkan di beranda (Kurasi Pilihan)
+        label: Tampilkan di beranda
+        description: Aktifkan agar produk muncul di bagian "Kurasi Pilihan" di beranda.
         type: boolean
         default: false
       - name: order
         label: Urutan tampil
-        description: Angka kecil tampil lebih dulu di katalog dan beranda. Kosongkan agar tampil paling akhir.
+        description: Angka kecil tampil lebih dulu, contoh 1 untuk paling depan. Kosongkan agar tampil paling akhir.
         type: number
+        options:
+          min: 1
       - name: priceEstimated
-        label: Harga masih estimasi
+        label: Harga masih perkiraan
+        description: Aktifkan jika harga belum pasti. Situs menampilkan kata "Estimasi" dan pembeli diminta konfirmasi lewat WhatsApp.
         type: boolean
         default: false
       - name: optionsLabel
-        label: Judul pilihan varian
-        description: Contoh "Ukuran & finishing". Kosongkan jika tidak ada varian.
+        label: Judul pilihan varian (opsional)
+        description: Contoh "Ukuran & finishing". Kosongkan jika produk tidak punya varian.
         type: string
       - name: options
-        label: Pilihan varian
-        description: Kosongkan jika produk tidak punya varian.
+        label: Pilihan varian (opsional)
+        description: Isi jika produk punya beberapa ukuran/warna dengan harga berbeda. Pembeli memilih lewat menu dropdown di halaman produk.
         type: object
         list:
           collapsible:
@@ -91,62 +100,95 @@ content:
             type: string
             required: true
           - name: price
-            label: Harga pilihan ini (Rupiah)
+            label: Harga pilihan ini (Rp)
             type: number
             required: true
+            options:
+              min: 0
 
-  - name: pengaturan
-    label: Pengaturan situs
+  # ---------------------------------------------------------------- TOKO & KONTAK
+  - name: toko
+    label: Toko & Kontak
+    icon: Store01
     type: file
-    path: public/data/site.json
+    path: content/settings/toko.json
     format: json
     fields:
       - name: brandName
         label: Nama toko
-        description: Tampil di logo teks, hero, footer, copyright, judul tab browser, dan pesan checkout WhatsApp. Pesan pembuka WhatsApp di bawah berisi nama toko juga, jadi ubah manual bila nama diganti.
+        description: Tampil di logo, beranda, footer, judul tab browser, dan pesan pemesanan WhatsApp.
         type: string
         required: true
       - name: whatsappNumber
         label: Nomor WhatsApp
-        description: Format internasional tanpa + atau spasi, contoh 6285759761527.
+        description: Boleh ditulis seperti biasa, contoh 0857-5976-1527. Semua tombol WhatsApp dan pemesanan dikirim ke nomor ini.
         type: string
         required: true
+      - name: instagramHandle
+        label: Akun Instagram
+        description: Tulis nama akunnya saja, contoh @bamboo_tutul. Link Instagram dibuat otomatis.
+        type: string
       - name: whatsappMessages
         label: Pesan pembuka WhatsApp
+        description: Teks yang otomatis terisi saat pengunjung menekan tombol WhatsApp. Jika nama toko diganti, ubah juga nama di pesan-pesan ini.
         type: object
         fields:
-          - { name: footer, label: Tombol WhatsApp di footer, type: string }
-          - { name: featuredProducts, label: Footer beranda, type: string }
-          - { name: inquiry, label: Halaman kontak (tanya produk), type: string }
-          - { name: customOrder, label: Halaman kontak (pesanan khusus), type: string }
-      - name: instagramUrl
-        label: Link Instagram
-        type: string
-      - name: instagramHandle
-        label: Nama akun Instagram
-        description: Contoh "@bamboo_tutul".
-        type: string
+          - name: footer
+            label: Tombol WhatsApp di bagian bawah halaman
+            type: string
+          - name: featuredProducts
+            label: Tombol WhatsApp di beranda dan katalog
+            type: string
+          - name: inquiry
+            label: Halaman Contact - tanya produk
+            type: string
+          - name: customOrder
+            label: Halaman Contact - pesanan khusus
+            type: string
+
+  # ---------------------------------------------------------------- LOKASI
+  - name: lokasi
+    label: Lokasi & Jam Buka
+    icon: Location01
+    type: file
+    path: content/settings/lokasi.json
+    format: json
+    fields:
       - name: studioAddress
         label: Alamat studio
         type: text
       - name: openingDays
         label: Hari buka
+        description: Contoh "Senin – Sabtu".
         type: string
       - name: openingHours
         label: Jam buka
+        description: Contoh "09.00 – 17.00 WIB".
         type: string
-      - name: mapsDirectionsUrl
-        label: Link petunjuk arah Google Maps
+      - name: mapsUrl
+        label: Link Google Maps
+        description: Di Google Maps, buka lokasi studio, klik Bagikan, lalu salin link-nya. Dipakai untuk tombol petunjuk arah.
         type: string
       - name: mapsStudioUrl
-        label: Link lokasi studio Google Maps
+        label: Link Google Maps untuk ikon lokasi di footer (opsional)
+        description: Kosongkan agar sama dengan link Google Maps di atas.
         type: string
       - name: mapsEmbedUrl
-        label: Link embed peta Google Maps
-        description: Dari Google Maps > Bagikan > Sematkan peta, ambil isi src="...".
-        type: string
+        label: Peta yang ditampilkan di halaman
+        description: Di Google Maps, klik Bagikan, pilih tab "Sematkan peta", lalu salin seluruh kodenya dan tempel di sini.
+        type: text
+
+  # ---------------------------------------------------------------- BERANDA
+  - name: beranda
+    label: Slide Beranda
+    icon: Image01
+    type: file
+    path: content/settings/beranda.json
+    format: json
+    fields:
       - name: heroSlides
-        label: Slide hero beranda
+        label: Slide gambar besar di beranda
+        description: Slide berganti otomatis. Geser ikon titik-titik untuk mengubah urutan.
         type: object
         list:
           collapsible:
@@ -155,27 +197,35 @@ content:
         fields:
           - name: image
             label: Gambar
-            description: Gambar lebar (landscape), sekitar 1920px.
+            description: Gambar lebar (landscape), sekitar 1920 px. Klik untuk memilih atau mengunggah.
             type: image
             required: true
             options:
-              media: hero
-          - name: alt
-            label: Keterangan gambar (untuk pembaca layar)
-            type: string
+              media: foto-hero
           - name: heading
             label: Judul
             type: string
           - name: subheadline
-            label: Subjudul
+            label: Kalimat di bawah judul
             type: string
           - name: caption
-            label: Teks kecil
+            label: Keterangan kecil
             type: text
           - name: buttonLabel
-            label: Teks tombol
+            label: Tulisan tombol
+            description: Contoh "Jelajahi koleksi". Kosongkan jika tidak ingin ada tombol.
             type: string
           - name: buttonLink
-            label: Link tombol
-            description: Contoh "katalog.html" atau "dokumenter.html".
+            label: Tombol menuju ke
+            type: select
+            options:
+              placeholder: Pilih halaman
+              values:
+                - { value: katalog.html, label: Katalog Produk }
+                - { value: contact.html, label: Contact Us }
+                - { value: dokumenter.html, label: Dokumenter }
+                - { value: index.html, label: Beranda }
+          - name: alt
+            label: Keterangan gambar untuk tunanetra (opsional)
+            description: Gambaran singkat isi gambar, contoh "Lentera anyaman bambu di ruang bernuansa hangat".
             type: string

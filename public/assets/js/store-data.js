@@ -30,6 +30,19 @@
     return url;
   }
 
+  // "0857-5976-1527", "+62 857 5976 1527", dan "6285759761527" menjadi "6285759761527" untuk wa.me.
+  function normalizeWhatsappNumber(value) {
+    const digits = text(value).replace(/\D/g, '');
+    return digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
+  }
+
+  // Admin boleh menempel seluruh kode <iframe ...> dari Google Maps; ambil isi src-nya saja.
+  function extractEmbedSrc(value) {
+    const raw = text(value);
+    const match = raw.match(/src\s*=\s*["']([^"']+)["']/i);
+    return match ? match[1].replace(/&amp;/g, '&') : raw;
+  }
+
   function normalizeOptions(rawOptions, productName) {
     if (rawOptions === undefined || rawOptions === null) return [];
     if (!Array.isArray(rawOptions)) {
@@ -129,17 +142,21 @@
         buttonLink: safeLink(slide.buttonLink)
       }));
 
+    // Admin cukup menulis nama akun Instagram; tautannya dibuat otomatis.
+    const instagramName = text(data.instagramHandle).replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '');
+    const mapsUrl = safeLink(data.mapsUrl || data.mapsDirectionsUrl);
+
     return {
       brandName: text(data.brandName),
-      whatsappNumber: text(data.whatsappNumber).replace(/\D/g, ''),
+      whatsappNumber: normalizeWhatsappNumber(data.whatsappNumber),
       whatsappMessages: Object.fromEntries(
         Object.entries(messages).filter(([, value]) => isFilledString(value)).map(([key, value]) => [key, value.trim()])
       ),
-      instagramUrl: safeLink(data.instagramUrl),
-      instagramHandle: text(data.instagramHandle),
-      mapsDirectionsUrl: safeLink(data.mapsDirectionsUrl),
-      mapsStudioUrl: safeLink(data.mapsStudioUrl),
-      mapsEmbedUrl: safeLink(data.mapsEmbedUrl),
+      instagramUrl: safeLink(data.instagramUrl) || (instagramName ? `https://www.instagram.com/${instagramName}` : ''),
+      instagramHandle: instagramName ? `@${instagramName}` : '',
+      mapsDirectionsUrl: mapsUrl,
+      mapsStudioUrl: safeLink(data.mapsStudioUrl) || mapsUrl,
+      mapsEmbedUrl: safeLink(extractEmbedSrc(data.mapsEmbedUrl)),
       studioAddress: text(data.studioAddress),
       openingDays: text(data.openingDays),
       openingHours: text(data.openingHours),

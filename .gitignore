@@ -7,5 +7,6 @@ Thumbs.db
 # Hasil tes browser
 .playwright-mcp/
 
-# Dibuat otomatis dari content/products oleh scripts/build-data.mjs
+# Dibuat otomatis dari content/ oleh scripts/build-data.mjs
 public/data/products.json
+public/data/site.json

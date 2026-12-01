@@ -1,6 +1,6 @@
 # Bamboo Tutul
 
-Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanpa database. Setiap produk disimpan sebagai satu file JSON, pengaturan situs di satu file JSON lain, dan semuanya dikelola lewat admin Pages CMS.
+Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanpa database. Setiap produk dan setiap kelompok pengaturan disimpan sebagai file JSON di folder `content/`, dan semuanya dikelola lewat admin Pages CMS.
 
 ## Struktur folder
 
@@ -8,8 +8,10 @@ Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanp
 .
 ├── .pages.yml                 # konfigurasi admin Pages CMS
 ├── README.md
-├── content/products/          # satu file JSON per produk (nama file = slug)
-├── scripts/build-data.mjs     # menggabungkan content/products menjadi public/data/products.json
+├── content/
+│   ├── products/              # satu file JSON per produk (nama file = slug)
+│   └── settings/              # toko.json, lokasi.json, beranda.json
+├── scripts/build-data.mjs     # menyusun content/ menjadi public/data/*.json
 └── public/                    # folder situs yang di-deploy
     ├── index.html             # beranda
     ├── katalog.html
@@ -18,7 +20,7 @@ Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanp
     ├── dokumenter.html
     ├── data/
     │   ├── products.json      # DIBUAT OTOMATIS oleh scripts/build-data.mjs (tidak di-commit)
-    │   └── site.json          # nama toko, WhatsApp, Instagram, alamat, peta, slide hero
+    │   └── site.json          # DIBUAT OTOMATIS dari content/settings (tidak di-commit)
     └── assets/
         ├── css/style.css
         ├── img/
@@ -35,7 +37,7 @@ Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanp
 
 ## Menjalankan di komputer sendiri
 
-1. Gabungkan data produk (ulangi setiap kali isi `content/products` berubah, misalnya setelah `git pull`):
+1. Susun data situs (ulangi setiap kali isi `content/` berubah, misalnya setelah `git pull`):
 
    ```
    node scripts/build-data.mjs
@@ -56,11 +58,19 @@ Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanp
 - Build command: `node scripts/build-data.mjs`
 - Build output directory: `public`
 
-Setiap push ke `main`, termasuk simpanan dari admin, otomatis diterbitkan ulang dalam sekitar satu menit. Jika ada file produk yang rusak, build gagal dan situs live tetap memakai versi terakhir yang benar; pesan error-nya terlihat di log deploy Cloudflare.
+Setiap push ke `main`, termasuk simpanan dari admin, otomatis diterbitkan ulang dalam sekitar satu menit. Jika ada file di `content/` yang rusak, build gagal dan situs live tetap memakai versi terakhir yang benar; pesan error-nya terlihat di log deploy Cloudflare.
 
 ## Admin (Pages CMS)
 
-Login di https://app.pagescms.org dengan akun GitHub yang punya akses tulis ke repo ini, atau lewat undangan email dari menu **Collaborators**. Menu **Produk** menampilkan tabel semua produk (bisa dicari dan diurutkan); setiap produk ditambah, diedit, dan dihapus satu per satu sebagai file di `content/products/`. Menu **Pengaturan situs** mengubah `public/data/site.json`.
+Login di https://app.pagescms.org dengan akun GitHub yang punya akses tulis ke repo ini, atau lewat undangan email dari menu **Collaborators**. Menu **Produk** menampilkan tabel semua produk (bisa dicari dan diurutkan); setiap produk ditambah, diedit, dan dihapus satu per satu sebagai file di `content/products/`. Menu lainnya:
+
+| Menu | File | Isi |
+|---|---|---|
+| Toko & Kontak | `content/settings/toko.json` | nama toko, nomor WhatsApp, akun Instagram, pesan pembuka WhatsApp |
+| Lokasi & Jam Buka | `content/settings/lokasi.json` | alamat, hari dan jam buka, link Google Maps, peta |
+| Slide Beranda | `content/settings/beranda.json` | gambar dan teks slide besar di beranda |
+
+Isian dibuat longgar agar mudah diisi: nomor WhatsApp boleh ditulis `0857-...` atau `+62 857 ...`, Instagram cukup nama akun (`@bamboo_tutul`, link dibuat otomatis), dan peta boleh ditempel berupa seluruh kode `<iframe>` dari Google Maps.
 
 ### Aturan data produk
 
@@ -73,7 +83,7 @@ Login di https://app.pagescms.org dengan akun GitHub yang punya akses tulis ke r
 
 ### Nama toko
 
-`brandName` di `site.json` mengganti nama di logo teks, hero, footer, copyright, judul tab browser, dan pesan checkout WhatsApp. Pesan pembuka WhatsApp (`whatsappMessages`) berisi nama toko juga, jadi ubah manual bila nama diganti.
+`brandName` di `content/settings/toko.json` mengganti nama di logo teks, hero, footer, copyright, judul tab browser, dan pesan checkout WhatsApp. Pesan pembuka WhatsApp (`whatsappMessages`) berisi nama toko juga, jadi ubah manual bila nama diganti.
 
 ### Foto
 
