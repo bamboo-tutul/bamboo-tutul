@@ -1,0 +1,166 @@
+# Konfigurasi admin Pages CMS (https://pagescms.org) untuk situs Bamboo Studio.
+# Semua path relatif terhadap root repo; situs sendiri ada di folder Prokon/.
+
+media:
+  - name: produk
+    label: Foto produk
+    input: Prokon/assets/img/products
+    output: assets/img/products
+    extensions: [jpg, jpeg, png, webp]
+  - name: hero
+    label: Gambar hero beranda
+    input: Prokon/assets/img/hero
+    output: assets/img/hero
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: produk
+    label: Produk
+    type: file
+    path: Prokon/data/products.json
+    format: json
+    fields:
+      - name: products
+        label: Daftar produk
+        description: Urutan di sini = urutan tampil di katalog (nomor 01, 02, ... dibuat otomatis).
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nama produk
+            type: string
+            required: true
+          - name: slug
+            label: Slug (alamat halaman)
+            description: Huruf kecil, angka, dan tanda hubung saja, contoh "kursi-santai-kala". Jangan diubah setelah produk tayang, agar tautan dan keranjang pembeli tidak rusak.
+            type: string
+            required: true
+          - name: category
+            label: Kategori
+            description: Tampil di etalase beranda, contoh "Perabotan".
+            type: string
+          - name: price
+            label: Harga (Rupiah)
+            description: Angka saja tanpa titik, contoh 345000. Jika produk punya pilihan varian, harga diambil dari varian.
+            type: number
+          - name: material
+            label: Material
+            description: Contoh "Anyaman tangan · Bambu alami".
+            type: string
+          - name: description
+            label: Deskripsi
+            type: text
+          - name: image
+            label: Foto produk
+            description: JPG/PNG/WebP, lebar sekitar 1200px, ukuran di bawah 300 KB.
+            type: image
+            options:
+              media: produk
+          - name: featured
+            label: Tampilkan di beranda (Kurasi Pilihan)
+            type: boolean
+            default: false
+          - name: priceEstimated
+            label: Harga masih estimasi
+            type: boolean
+            default: false
+          - name: optionsLabel
+            label: Judul pilihan varian
+            description: Contoh "Ukuran & finishing". Kosongkan jika tidak ada varian.
+            type: string
+          - name: options
+            label: Pilihan varian
+            description: Kosongkan jika produk tidak punya varian.
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Nama pilihan
+                description: Contoh "Diameter 20 cm · Natural tanpa coating".
+                type: string
+                required: true
+              - name: price
+                label: Harga pilihan ini (Rupiah)
+                type: number
+                required: true
+
+  - name: pengaturan
+    label: Pengaturan situs
+    type: file
+    path: Prokon/data/site.json
+    format: json
+    fields:
+      - name: brandName
+        label: Nama toko
+        type: string
+        required: true
+      - name: whatsappNumber
+        label: Nomor WhatsApp
+        description: Format internasional tanpa + atau spasi, contoh 6285759761527.
+        type: string
+        required: true
+      - name: whatsappMessages
+        label: Pesan pembuka WhatsApp
+        type: object
+        fields:
+          - { name: footer, label: Tombol WhatsApp di footer, type: string }
+          - { name: featuredProducts, label: Footer beranda, type: string }
+          - { name: inquiry, label: Halaman kontak (tanya produk), type: string }
+          - { name: customOrder, label: Halaman kontak (pesanan khusus), type: string }
+      - name: instagramUrl
+        label: Link Instagram
+        type: string
+      - name: instagramHandle
+        label: Nama akun Instagram
+        description: Contoh "@bamboo_tutul".
+        type: string
+      - name: studioAddress
+        label: Alamat studio
+        type: text
+      - name: openingDays
+        label: Hari buka
+        type: string
+      - name: openingHours
+        label: Jam buka
+        type: string
+      - name: mapsDirectionsUrl
+        label: Link petunjuk arah Google Maps
+        type: string
+      - name: mapsStudioUrl
+        label: Link lokasi studio Google Maps
+        type: string
+      - name: mapsEmbedUrl
+        label: Link embed peta Google Maps
+        description: Dari Google Maps > Bagikan > Sematkan peta, ambil isi src="...".
+        type: string
+      - name: heroSlides
+        label: Slide hero beranda
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Gambar
+            description: Gambar lebar (landscape), sekitar 1920px.
+            type: image
+            required: true
+            options:
+              media: hero
+          - name: alt
+            label: Keterangan gambar (untuk pembaca layar)
+            type: string
+          - name: heading
+            label: Judul
+            type: string
+          - name: subheadline
+            label: Subjudul
+            type: string
+          - name: caption
+            label: Teks kecil
+            type: text
+          - name: buttonLabel
+            label: Teks tombol
+            type: string
+          - name: buttonLink
+            label: Link tombol
+            description: Contoh "katalog.html" atau "dokumenter.html".
+            type: string

@@ -848,6 +848,12 @@ body {
   margin-top: 0.25rem;
 }
 
+/* Harga panjang ("Estimasi mulai ...") boleh turun baris agar tidak keluar dari kartu */
+.editorial-item-price-estimate {
+  white-space: normal;
+  text-align: right;
+}
+
 /* Layar Mobile (< 576px) */
 @media (max-width: 575.98px) {
   .editorial-index {
@@ -868,6 +874,11 @@ body {
 
   .editorial-item-price {
     font-size: 0.92rem;
+  }
+
+  .editorial-item-price-estimate {
+    width: 100%;
+    text-align: left;
   }
 
   .editorial-item-sub {
@@ -1072,7 +1083,43 @@ body {
 }
 
 .product-purchase-controls {
+  align-items: flex-start;
+  flex-wrap: wrap;
   margin: 0.5rem 0 1.25rem;
+}
+
+.product-variant-fields {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.product-variant-field {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.product-variant-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 2rem 0.55rem 0.7rem;
+  border: 1px solid var(--border-sand);
+  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.55);
+  color: var(--text-wood);
+  font: inherit;
+}
+
+.product-variant-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-muted-wood);
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 
 .cart-nav-button {
@@ -1094,6 +1141,25 @@ body {
 @media (min-width: 992px) {
   .cart-nav-button {
     margin-left: 1.25rem;
+  }
+}
+
+/* Mobile: brand, menu, dan keranjang (termasuk angka badge) tetap dalam satu baris */
+@media (max-width: 991.98px) {
+  .bamboo-navbar > .container {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bamboo-navbar .navbar-brand {
+    margin-right: 0.5rem;
+  }
+
+  .cart-nav-button {
+    gap: 0.3rem;
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.5rem;
   }
 }
 
@@ -1201,10 +1267,16 @@ body {
 }
 
 .cart-line-price,
-.cart-line-total {
+.cart-line-total,
+.cart-line-variant {
   margin: 0 0 0.55rem;
   color: var(--text-muted-wood);
   font-size: 0.78rem;
+}
+
+.cart-line-variant {
+  color: var(--text-wood);
+  line-height: 1.5;
 }
 
 .cart-line-actions {

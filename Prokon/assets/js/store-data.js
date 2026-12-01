@@ -1,121 +1,203 @@
-window.BAMBOO_PRODUCTS = {
-  'lentera-senja': {
-    index: '01',
-    name: 'Lentera Gantung Senja',
-    price: 345000,
-    material: 'Anyaman tangan · Bambu alami',
-    description: 'Terinspirasi dari bayangan dedaunan bambu saat matahari terbenam, lentera gantung ini dirangkai menggunakan bilah bambu petung yang telah melalui proses pengeringan alami selama tiga minggu. Setiap celah anyamannya dirancang untuk membiaskan cahaya lampu hangat secara lembut ke seluruh dinding ruangan, menciptakan suasana tenang dan intim setelah hari yang panjang. Cocok ditempatkan di atas meja makan, sudut baca, maupun teras semi-terbuka agar nuansa alam selalu terasa dekat di dalam hunian Anda.',
-    image: 'assets/img/products/01-lentera-senja.svg'
-  },
-  'kursi-santai-kala': {
-    index: '02',
-    name: 'Kursi Santai Kala',
-    price: 1250000,
-    material: 'Bambu petung · Sambungan pasak',
-    description: 'Dirancang dengan sudut kemiringan sandaran yang mengikuti lekuk alami tulang punggung, Kursi Santai Kala memadukan rangka batang bambu utuh berdiameter presisi dengan dudukan anyaman rapat yang lentur namun kokoh. Tanpa menggunakan sambungan paku logam yang merusak serat kayu, seluruh konstruksinya dikunci memakai pasak bambu tradisional dan dilapisi minyak alami berbasis nabati agar permukaannya tetap halus, sejuk saat disentuh, serta tahan terhadap perubahan cuaca ruangan.',
-    image: 'assets/img/products/02-kursi-santai-kala.svg'
-  },
-  'vas-kriya-tirta': {
-    index: '03',
-    name: 'Vas Kriya Tirta',
-    price: 280000,
-    material: 'Anyaman rapat · Bambu alami',
-    description: 'Sebuah eksplorasi tekstur antara tabung bambu tua yang dibubut halus dengan selubung anyaman motif riak air yang dikerjakan sepenuh hati oleh pengrajin lokal. Vas Kriya Tirta hadir sebagai elemen aksen meja yang menonjolkan keindahan alami serat bambu tanpa pewarna sintetis, menjadikannya wadah ideal untuk ranting kering, bunga liar, maupun berdiri sendiri sebagai karya patung fungsional yang membumi dan penuh karakter di ruang tamu.',
-    image: 'assets/img/products/03-vas-kriya-tirta.svg'
-  },
-  'meja-kopi-teduh': {
-    index: '04',
-    name: 'Meja Kopi Teduh',
-    price: 980000,
-    material: 'Bilah laminasi · Finishing nabati',
-    description: 'Menghadirkan ritual minum teh dan kopi yang lebih santai dengan ketinggian meja bergaya lesehan modern. Permukaan mejanya disusun dari bilah bambu laminasi bertekanan tinggi yang menampilkan pola ruas alami secara memanjang, dilengkapi rak bawah beranyam terbuka untuk menyimpan buku bacaan favorit atau majalah. Siluet kakinya yang meruncing lembut memberi kesan lapang sehingga ruangan mungil sekalipun tetap terasa lega dan bernapas.',
-    image: 'assets/img/products/04-meja-kopi-teduh.svg'
-  },
-  'partisi-ruang-angin': {
-    index: '05',
-    name: 'Partisi Sekat Angin',
-    price: 1650000,
-    material: 'Tiga panel · Anyaman terbuka',
-    description: 'Bagi ruang tanpa memutus aliran udara dan cahaya matahari dengan Partisi Lipat Sekat Angin. Terdiri dari tiga panel berengsel fleksibel dengan pola anyaman semi-transparan, penyekat ini memberikan privasi yang lembut antara area kerja dan ruang istirahat. Bobotnya yang ringan memudahkan Anda memindahkan atau melipatnya kapan saja sesuai kebutuhan tata ruang harian di rumah.',
-    image: 'assets/img/products/05-partisi-sekat-angin.svg'
-  },
-  'nampan-embun': {
-    index: '06',
-    name: 'Nampan Saji Embun',
-    price: 165000,
-    material: 'Anyaman tangan · Serat alami',
-    description: 'Nampan saji beranyam tangan dengan serat alami, praktis untuk menyajikan hidangan sekaligus menjadi aksen dekoratif.',
-    image: 'assets/img/products/06-nampan-embun.svg'
-  },
-  'cermin-ranting': {
-    index: '07',
-    name: 'Cermin Bingkai Ranting',
-    price: 490000,
-    material: 'Bilah melingkar · Kaca bevel',
-    description: 'Cermin dekoratif dengan bingkai bilah melingkar yang memberi sentuhan tekstur alami pada dinding ruangan.',
-    image: 'assets/img/products/07-cermin-ranting.svg'
-  },
-  'keranjang-rimbun': {
-    index: '08',
-    name: 'Keranjang Rimbun',
-    price: 240000,
-    material: 'Anyaman silang · Bambu tua',
-    description: 'Keranjang anyaman silang dari bambu tua untuk membantu menyimpan barang kecil dengan tampilan alami.',
-    image: 'assets/img/products/08-keranjang-rimbun.svg'
-  }
-};
+(() => {
+  const PRODUCTS_URL = 'data/products.json';
+  const SITE_URL = 'data/site.json';
+  const PLACEHOLDER_IMAGE = 'assets/img/placeholder.svg';
+  const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-window.BAMBOO_HERO_IMAGES = [
-  {
-    image: 'assets/img/hero/hero-lentera-senja.svg',
-    alt: 'Lentera anyaman bambu di ruang bernuansa hangat'
-  },
-  {
-    image: 'assets/img/hero/hero-ruang-santai.svg',
-    alt: 'Kursi santai dan meja bambu di sudut ruang'
-  },
-  {
-    image: 'assets/img/hero/hero-kriya-tangan.svg',
-    alt: 'Partisi anyaman bambu dan tanaman di ruang alami'
-  }
-];
+  const formatPrice = (amount) => `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`;
+  const isFilledString = (value) => typeof value === 'string' && value.trim() !== '';
+  const isPrice = (value) => Number.isSafeInteger(value) && value >= 0;
+  const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
-window.bambooFormatPrice = (amount) => `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`;
-
-document.querySelectorAll('[data-product-image]').forEach((image) => {
-  const product = window.BAMBOO_PRODUCTS[image.dataset.productImage];
-  if (!product) {
-    console.error(`Produk untuk gambar "${image.dataset.productImage}" tidak ditemukan.`);
-    return;
+  function slugify(value) {
+    return value
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
   }
-  image.src = product.image;
-  if (!image.alt) image.alt = product.name;
-});
 
-document.querySelectorAll('[data-product-price]').forEach((priceElement) => {
-  const product = window.BAMBOO_PRODUCTS[priceElement.dataset.productPrice];
-  if (!product) {
-    console.error(`Produk untuk harga "${priceElement.dataset.productPrice}" tidak ditemukan.`);
-    return;
+  // Tolak skema berbahaya (javascript:, data:, dll.) pada tautan yang diisi lewat admin.
+  function safeLink(value) {
+    const url = text(value);
+    if (!url) return '';
+    const scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
+    if (scheme && !['http', 'https', 'mailto', 'tel'].includes(scheme[1].toLowerCase())) {
+      console.error(`Tautan "${url}" diabaikan karena skemanya tidak diizinkan.`);
+      return '';
+    }
+    return url;
   }
-  priceElement.textContent = window.bambooFormatPrice(product.price);
-});
 
-document.querySelectorAll('[data-product-description]').forEach((descriptionElement) => {
-  const product = window.BAMBOO_PRODUCTS[descriptionElement.dataset.productDescription];
-  if (!product) {
-    console.error(`Produk untuk deskripsi "${descriptionElement.dataset.productDescription}" tidak ditemukan.`);
-    return;
+  function normalizeOptions(rawOptions, productName) {
+    if (rawOptions === undefined || rawOptions === null) return [];
+    if (!Array.isArray(rawOptions)) {
+      console.error(`Pilihan varian produk "${productName}" bukan daftar; varian diabaikan.`);
+      return [];
+    }
+    const options = [];
+    rawOptions.forEach((option, index) => {
+      const label = option && text(option.label);
+      if (!label || !isPrice(option.price)) {
+        console.error(`Pilihan varian ke-${index + 1} produk "${productName}" tidak lengkap (label dan harga wajib); pilihan dilewati.`);
+        return;
+      }
+      if (options.some((existing) => existing.label === label)) {
+        console.error(`Pilihan varian "${label}" pada produk "${productName}" ganda; pilihan kedua dilewati.`);
+        return;
+      }
+      options.push({ label, price: option.price });
+    });
+    return options;
   }
-  descriptionElement.textContent = product.description;
-});
 
-document.querySelectorAll('[data-hero-image]').forEach((image) => {
-  const hero = window.BAMBOO_HERO_IMAGES[Number(image.dataset.heroImage)];
-  if (!hero) {
-    console.error(`Gambar hero "${image.dataset.heroImage}" tidak ditemukan.`);
-    return;
+  function normalizeProduct(raw, position) {
+    if (!raw || typeof raw !== 'object') {
+      console.error(`Produk ke-${position + 1} bukan data produk yang valid; dilewati.`);
+      return null;
+    }
+    const name = text(raw.name);
+    if (!name) {
+      console.error(`Produk ke-${position + 1} tidak punya nama; dilewati.`);
+      return null;
+    }
+    const slug = text(raw.slug).toLowerCase() || slugify(name);
+    if (!SLUG_PATTERN.test(slug)) {
+      console.error(`Slug produk "${name}" ("${slug}") hanya boleh berisi huruf kecil, angka, dan tanda hubung; produk dilewati.`);
+      return null;
+    }
+    const options = normalizeOptions(raw.options, name);
+    if (options.length === 0 && !isPrice(raw.price)) {
+      console.error(`Produk "${name}" tidak punya harga yang valid; produk dilewati.`);
+      return null;
+    }
+    const image = text(raw.image);
+    if (!image) console.error(`Produk "${name}" belum punya gambar; memakai gambar cadangan.`);
+
+    return {
+      slug,
+      name,
+      category: text(raw.category),
+      price: options.length > 0 ? Math.min(...options.map((option) => option.price)) : raw.price,
+      material: text(raw.material),
+      description: text(raw.description),
+      image: image || PLACEHOLDER_IMAGE,
+      featured: raw.featured === true,
+      priceEstimated: raw.priceEstimated === true,
+      optionsLabel: text(raw.optionsLabel) || 'Pilihan',
+      options
+    };
   }
-  image.src = hero.image;
-  image.alt = hero.alt;
-});
+
+  function normalizeProducts(data) {
+    const rawProducts = data && Array.isArray(data.products) ? data.products : null;
+    if (!rawProducts) throw new Error(`${PRODUCTS_URL} harus berisi { "products": [ ... ] }.`);
+
+    const products = [];
+    const productMap = new Map();
+    rawProducts.forEach((raw, position) => {
+      const product = normalizeProduct(raw, position);
+      if (!product) return;
+      if (productMap.has(product.slug)) {
+        console.error(`Slug produk "${product.slug}" dipakai lebih dari sekali; produk "${product.name}" dilewati.`);
+        return;
+      }
+      product.number = String(products.length + 1).padStart(2, '0');
+      products.push(product);
+      productMap.set(product.slug, product);
+    });
+    return { products, productMap };
+  }
+
+  function normalizeSite(data) {
+    if (!data || typeof data !== 'object') throw new Error(`${SITE_URL} tidak berisi pengaturan situs.`);
+    const messages = data.whatsappMessages && typeof data.whatsappMessages === 'object' ? data.whatsappMessages : {};
+    const heroSlides = (Array.isArray(data.heroSlides) ? data.heroSlides : [])
+      .filter((slide, index) => {
+        if (slide && isFilledString(slide.image)) return true;
+        console.error(`Slide hero ke-${index + 1} tidak punya gambar; slide dilewati.`);
+        return false;
+      })
+      .map((slide) => ({
+        image: text(slide.image),
+        alt: text(slide.alt),
+        heading: text(slide.heading),
+        subheadline: text(slide.subheadline),
+        caption: text(slide.caption),
+        buttonLabel: text(slide.buttonLabel),
+        buttonLink: safeLink(slide.buttonLink)
+      }));
+
+    return {
+      brandName: text(data.brandName),
+      whatsappNumber: text(data.whatsappNumber).replace(/\D/g, ''),
+      whatsappMessages: Object.fromEntries(
+        Object.entries(messages).filter(([, value]) => isFilledString(value)).map(([key, value]) => [key, value.trim()])
+      ),
+      instagramUrl: safeLink(data.instagramUrl),
+      instagramHandle: text(data.instagramHandle),
+      mapsDirectionsUrl: safeLink(data.mapsDirectionsUrl),
+      mapsStudioUrl: safeLink(data.mapsStudioUrl),
+      mapsEmbedUrl: safeLink(data.mapsEmbedUrl),
+      studioAddress: text(data.studioAddress),
+      openingDays: text(data.openingDays),
+      openingHours: text(data.openingHours),
+      heroSlides
+    };
+  }
+
+  async function loadJson(url) {
+    const response = await fetch(url, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`${url} gagal dimuat (HTTP ${response.status}).`);
+    return response.json();
+  }
+
+  const ready = Promise.all([loadJson(PRODUCTS_URL), loadJson(SITE_URL)])
+    .then(([productData, siteData]) => ({ ...normalizeProducts(productData), site: normalizeSite(siteData) }));
+
+  ready.catch((error) => {
+    console.error('Data situs Bamboo Studio gagal dimuat. Jika halaman dibuka langsung dari file (file://), jalankan lewat server lokal.', error);
+  });
+
+  const findOption = (product, optionKey) => product.options.find((option) => option.label === optionKey);
+
+  window.BambooStore = {
+    ready,
+    formatPrice,
+    safeLink,
+
+    defaultOptionKey: (product) => (product.options.length > 0 ? product.options[0].label : ''),
+
+    isValidOptionKey: (product, optionKey) => (
+      product.options.length > 0 ? Boolean(findOption(product, optionKey)) : optionKey === ''
+    ),
+
+    getPrice(product, optionKey) {
+      if (product.options.length === 0) return product.price;
+      const option = optionKey ? findOption(product, optionKey) : product.options[0];
+      return option ? option.price : undefined;
+    },
+
+    getOptionLabel: (product, optionKey) => (findOption(product, optionKey) ? optionKey : ''),
+
+    // Harga singkat untuk kartu katalog dan etalase beranda; "Rp" dan angkanya tidak dipisah baris.
+    priceSummary(product) {
+      const price = formatPrice(product.price).replace(' ', ' ');
+      if (product.options.length > 0) {
+        return `${product.priceEstimated ? 'Estimasi mulai' : 'Mulai'} ${price}`;
+      }
+      return `${product.priceEstimated ? 'Estimasi ' : ''}${price}`;
+    },
+
+    hasLongPrice: (product) => product.options.length > 0 || product.priceEstimated,
+
+    setImage(image, src, alt) {
+      image.addEventListener('error', () => {
+        if (!image.src.endsWith(PLACEHOLDER_IMAGE)) image.src = PLACEHOLDER_IMAGE;
+      });
+      image.src = src || PLACEHOLDER_IMAGE;
+      image.alt = alt;
+    }
+  };
+})();

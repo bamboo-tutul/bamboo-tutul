@@ -111,150 +111,30 @@
       </div>
 
       <!-- GRID 4 KOLOM EDITORIAL -->
-      <div class="row row-cols-2 row-cols-lg-4 g-3 g-md-4" id="catalogGrid">
+      <div class="row row-cols-2 row-cols-lg-4 g-3 g-md-4" id="catalogGrid" aria-busy="true"></div>
 
-        <!-- 01 -->
-        <div class="col catalog-item" data-product-slug="lentera-senja" data-name="Lentera Gantung Senja" data-material="Anyaman Tangan · Bambu Alami">
-          <a href="detail-produk.html?produk=lentera-senja" class="editorial-card">
+      <template id="catalogCardTemplate">
+        <div class="col catalog-item">
+          <a class="editorial-card">
             <div class="editorial-img-frame">
-              <span class="editorial-index">01</span>
-              <img data-product-image="lentera-senja" alt="Lentera Gantung Senja" class="editorial-img" loading="lazy">
+              <span class="editorial-index"></span>
+              <img class="editorial-img" loading="lazy" alt="">
             </div>
             <div class="editorial-meta pt-3">
               <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Lentera Gantung Senja</h2>
-                <span class="editorial-item-price" data-product-price="lentera-senja">Rp 345.000</span>
+                <h2 class="editorial-item-title mb-0"></h2>
+                <span class="editorial-item-price"></span>
               </div>
-              <p class="editorial-item-sub mb-0">ANYAMAN TANGAN · BAMBU ALAMI</p>
+              <p class="editorial-item-sub mb-0"></p>
             </div>
           </a>
         </div>
-
-        <!-- 02 -->
-        <div class="col catalog-item" data-product-slug="kursi-santai-kala" data-name="Kursi Santai Kala" data-material="Bambu Petung · Sambungan Pasak">
-          <a href="detail-produk.html?produk=kursi-santai-kala" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">02</span>
-              <img data-product-image="kursi-santai-kala" alt="Kursi Santai Kala" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Kursi Santai Kala</h2>
-                <span class="editorial-item-price" data-product-price="kursi-santai-kala">Rp 1.250.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">BAMBU PETUNG · SAMBUNGAN PASAK</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- 03 -->
-        <div class="col catalog-item" data-product-slug="vas-kriya-tirta" data-name="Vas Kriya Tirta" data-material="Anyaman Rapat · Bambu Alami">
-          <a href="detail-produk.html?produk=vas-kriya-tirta" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">03</span>
-              <img data-product-image="vas-kriya-tirta" alt="Vas Kriya Tirta" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Vas Kriya Tirta</h2>
-                <span class="editorial-item-price" data-product-price="vas-kriya-tirta">Rp 280.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">ANYAMAN RAPAT · BAMBU ALAMI</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- 04 -->
-        <div class="col catalog-item" data-product-slug="meja-kopi-teduh" data-name="Meja Kopi Teduh" data-material="Bilah Laminasi · Finishing Nabati">
-          <a href="detail-produk.html?produk=meja-kopi-teduh" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">04</span>
-              <img data-product-image="meja-kopi-teduh" alt="Meja Kopi Teduh" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Meja Kopi Teduh</h2>
-                <span class="editorial-item-price" data-product-price="meja-kopi-teduh">Rp 980.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">BILAH LAMINASI · FINISHING NABATI</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- 05 -->
-        <div class="col catalog-item" data-product-slug="partisi-ruang-angin" data-name="Partisi Sekat Angin" data-material="Tiga Panel · Anyaman Terbuka">
-          <a href="detail-produk.html?produk=partisi-ruang-angin" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">05</span>
-              <img data-product-image="partisi-ruang-angin" alt="Partisi Sekat Angin" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Partisi Sekat Angin</h2>
-                <span class="editorial-item-price" data-product-price="partisi-ruang-angin">Rp 1.650.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">TIGA PANEL · ANYAMAN TERBUKA</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- 06 -->
-        <div class="col catalog-item" data-product-slug="nampan-embun" data-name="Nampan Saji Embun" data-material="Anyaman Tangan · Serat Alami">
-          <a href="detail-produk.html?produk=nampan-embun" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">06</span>
-              <img data-product-image="nampan-embun" alt="Nampan Saji Embun" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Nampan Saji Embun</h2>
-                <span class="editorial-item-price" data-product-price="nampan-embun">Rp 165.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">ANYAMAN TANGAN · SERAT ALAMI</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- 07 -->
-        <div class="col catalog-item" data-product-slug="cermin-ranting" data-name="Cermin Bingkai Ranting" data-material="Bilah Melingkar · Kaca Bevel">
-          <a href="detail-produk.html?produk=cermin-ranting" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">07</span>
-              <img data-product-image="cermin-ranting" alt="Cermin Bingkai Ranting" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Cermin Bingkai Ranting</h2>
-                <span class="editorial-item-price" data-product-price="cermin-ranting">Rp 490.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">BILAH MELINGKAR · KACA BEVEL</p>
-            </div>
-          </a>
-        </div>
-
-        <!-- 08 -->
-        <div class="col catalog-item" data-product-slug="keranjang-rimbun" data-name="Keranjang Rimbun" data-material="Anyaman Silang · Bambu Tua">
-          <a href="detail-produk.html?produk=keranjang-rimbun" class="editorial-card">
-            <div class="editorial-img-frame">
-              <span class="editorial-index">08</span>
-              <img data-product-image="keranjang-rimbun" alt="Keranjang Rimbun" class="editorial-img" loading="lazy">
-            </div>
-            <div class="editorial-meta pt-3">
-              <div class="d-flex justify-content-between align-items-baseline gap-2">
-                <h2 class="editorial-item-title mb-0">Keranjang Rimbun</h2>
-                <span class="editorial-item-price" data-product-price="keranjang-rimbun">Rp 240.000</span>
-              </div>
-              <p class="editorial-item-sub mb-0">ANYAMAN SILANG · BAMBU TUA</p>
-            </div>
-          </a>
-        </div>
-
-      </div>
+      </template>
 
       <!-- Pesan Kosong Jika Pencarian Tidak Cocok -->
       <div id="catalogEmptyState" class="text-center py-5 d-none">
-        <p class="editorial-item-title mb-2">Karya yang dicari belum ditemukan.</p>
-        <p class="editorial-item-sub mb-3">SILAKAN GUNAKAN KATA KUNCI LAIN</p>
+        <p class="editorial-item-title mb-2" id="catalogEmptyTitle">Karya yang dicari belum ditemukan.</p>
+        <p class="editorial-item-sub mb-3" id="catalogEmptyHint">SILAKAN GUNAKAN KATA KUNCI LAIN</p>
         <button type="button" id="showAllEmptyBtn" class="editorial-outline-btn">TAMPILKAN SEMUA KARYA</button>
       </div>
 
@@ -299,77 +179,9 @@
 
   <!-- Bootstrap 5 JS Bundle Lokal -->
   <script src="assets/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/site-config.js"></script>
   <script src="assets/js/store-data.js"></script>
+  <script src="assets/js/site-config.js"></script>
   <script src="assets/js/cart.js"></script>
-
-  <!-- Script Search Bar Otomatis -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const items = document.querySelectorAll('.catalog-item');
-      const searchInputs = document.querySelectorAll('.catalog-search-input');
-      const searchForms = document.querySelectorAll('.catalog-search-form');
-      const statusBanner = document.getElementById('searchStatusBanner');
-      const keywordText = document.getElementById('searchKeywordText');
-      const resetSearchBtn = document.getElementById('resetSearchBtn');
-      const emptyState = document.getElementById('catalogEmptyState');
-      const showAllEmptyBtn = document.getElementById('showAllEmptyBtn');
-
-      function filterCatalog(query) {
-        const q = query.trim().toLowerCase();
-        let visibleCount = 0;
-
-        items.forEach(item => {
-          const name = item.getAttribute('data-name').toLowerCase();
-          const material = item.getAttribute('data-material').toLowerCase();
-          if (!q || name.includes(q) || material.includes(q)) {
-            item.classList.remove('d-none');
-            visibleCount++;
-          } else {
-            item.classList.add('d-none');
-          }
-        });
-
-        if (q) {
-          keywordText.textContent = query;
-          statusBanner.classList.remove('d-none');
-        } else {
-          statusBanner.classList.add('d-none');
-        }
-
-        emptyState.classList.toggle('d-none', visibleCount > 0);
-      }
-
-      searchInputs.forEach(input => {
-        input.addEventListener('input', (e) => {
-          const val = e.target.value;
-          searchInputs.forEach(other => {
-            if (other !== e.target) other.value = val;
-          });
-          filterCatalog(val);
-        });
-      });
-
-      searchForms.forEach(form => {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-        });
-      });
-
-      function resetSearch() {
-        searchInputs.forEach(input => input.value = '');
-        filterCatalog('');
-      }
-
-      resetSearchBtn.addEventListener('click', resetSearch);
-      showAllEmptyBtn.addEventListener('click', resetSearch);
-
-      const urlQuery = new URLSearchParams(window.location.search).get('q');
-      if (urlQuery) {
-        searchInputs.forEach(input => input.value = urlQuery);
-        filterCatalog(urlQuery);
-      }
-    });
-  </script>
+  <script src="assets/js/katalog.js"></script>
 </body>
 </html>

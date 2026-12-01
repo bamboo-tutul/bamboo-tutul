@@ -84,76 +84,36 @@
   </nav>
 
   <!-- FULL-PAGE HERO CAROUSEL (Teks Melayang Langsung di Atas Foto) -->
-  <section class="bamboo-hero-full">
-    <div id="bambooHeroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+  <section class="bamboo-hero-full" id="heroSection">
+    <div id="bambooHeroCarousel" class="carousel slide carousel-fade" data-bs-interval="3000">
       
       <!-- Indikator Garis Minimalis di Bawah Tengah (Ala Referensi Xiaomi) -->
-      <div class="carousel-indicators bamboo-line-indicators">
-        <button type="button" data-bs-target="#bambooHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#bambooHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#bambooHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <div class="carousel-indicators bamboo-line-indicators" id="heroIndicators"></div>
+
+      <!-- Slide kosong menjaga tinggi hero selama data/site.json dimuat -->
+      <div class="carousel-inner" id="heroSlides">
+        <div class="carousel-item active" aria-hidden="true">
+          <div class="hero-slide-canvas"></div>
+        </div>
       </div>
 
-      <div class="carousel-inner">
-        
-        <!-- SLIDE 1 -->
-        <div class="carousel-item active">
-          <div class="hero-slide-canvas">
-            <img data-hero-image="0" class="hero-bg-img" alt="Lentera anyaman bambu" fetchpriority="high">
-            <div class="hero-soft-vignette"></div>
-            <div class="container h-100 position-relative">
-              <div class="hero-floating-content">
-                <p class="hero-eyebrow mb-1">Bamboo Studio</p>
-                <h1 class="hero-heading mb-2">Lentera Anyam Senja</h1>
-                <p class="hero-subheadline mb-3">Cahaya hangat alami yang menenangkan ruang istirahatmu.</p>
-                <p class="hero-caption mb-4">Anyaman tangan presisi dari bambu petung pilihan dengan serat halus dan ketahanan jangka panjang.</p>
-                <a href="katalog.html" class="btn bamboo-pill-cta">
-                  Pelajari lebih lanjut <span class="ms-1">&rsaquo;</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 2 -->
+      <template id="heroSlideTemplate">
         <div class="carousel-item">
           <div class="hero-slide-canvas">
-            <img data-hero-image="1" class="hero-bg-img" alt="Kursi dan meja bambu">
+            <img class="hero-bg-img" alt="">
             <div class="hero-soft-vignette"></div>
             <div class="container h-100 position-relative">
               <div class="hero-floating-content">
                 <p class="hero-eyebrow mb-1">Bamboo Studio</p>
-                <h2 class="hero-heading mb-2">Seri Ruang Santai</h2>
-                <p class="hero-subheadline mb-3">Perabotan organik dengan siluet ringan & ergonomis.</p>
-                <p class="hero-caption mb-4">Dirancang menyatu dengan pencahayaan alami rumah tanpa kesan berat atau kaku.</p>
-                <a href="katalog.html" class="btn bamboo-pill-cta">
-                  Jelajahi koleksi <span class="ms-1">&rsaquo;</span>
-                </a>
+                <h2 class="hero-heading mb-2"></h2>
+                <p class="hero-subheadline mb-3"></p>
+                <p class="hero-caption mb-4"></p>
+                <a class="btn bamboo-pill-cta"><span data-hero-button-label></span> <span class="ms-1">&rsaquo;</span></a>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- SLIDE 3 -->
-        <div class="carousel-item">
-          <div class="hero-slide-canvas">
-            <img data-hero-image="2" class="hero-bg-img" alt="Partisi anyaman bambu">
-            <div class="hero-soft-vignette"></div>
-            <div class="container h-100 position-relative">
-              <div class="hero-floating-content">
-                <p class="hero-eyebrow mb-1">Bamboo Studio</p>
-                <h2 class="hero-heading mb-2">Kriya Tangan Lokal</h2>
-                <p class="hero-subheadline mb-3">Setiap bilah menyimpan cerita ketekunan pengrajin.</p>
-                <p class="hero-caption mb-4">Proses pengolahan alami dari pemilihan batang hingga sentuhan akhir ramah lingkungan.</p>
-                <a href="dokumenter.html" class="btn bamboo-pill-cta">
-                  Lihat dokumenter <span class="ms-1">&rsaquo;</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      </template>
 
       <!-- Tombol Panah Transparan Minimalis di Tepi Kiri & Kanan -->
       <button class="carousel-control-prev bamboo-edge-arrow" type="button" data-bs-target="#bambooHeroCarousel" data-bs-slide="prev" aria-label="Sebelumnya">
@@ -167,7 +127,7 @@
   </section>
 
   <!-- ETALASE REKOMENDASI PRODUK (Opsi C: Alternating Storytelling Spotlight) -->
-  <section class="bamboo-showcase-section py-5">
+  <section class="bamboo-showcase-section py-5" id="showcaseSection">
     <div class="container py-lg-4">
       
       <!-- Header Section Minimalis -->
@@ -176,115 +136,30 @@
         <h2 class="showcase-main-title">Karya yang Menghangatkan Ruang</h2>
       </div>
 
-      <!-- PRODUK 1 (Gambar Kiri, Deskripsi Kanan) -->
-      <a href="detail-produk.html?produk=lentera-senja" class="showcase-item row align-items-center g-4 g-lg-5">
-        <div class="col-lg-6">
-          <div class="showcase-img-frame">
-            <img data-product-image="lentera-senja" alt="Lentera Gantung Anyam Senja" class="showcase-img" loading="lazy">
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="showcase-text-area">
-            <span class="showcase-category">Dekorasi Rumah</span>
-            <h3 class="showcase-title">Lentera Gantung Anyam Senja</h3>
-            <p class="showcase-price" data-product-price="lentera-senja">Rp 345.000</p>
-            
-            <div class="showcase-desc-fade">
-              <p data-product-description="lentera-senja"></p>
-            </div>
-            
-            <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
-          </div>
-        </div>
-      </a>
+      <div id="showcaseList"></div>
 
-      <!-- PRODUK 2 (Gambar Kanan, Deskripsi Kiri) -->
-      <a href="detail-produk.html?produk=kursi-santai-kala" class="showcase-item row align-items-center flex-lg-row-reverse g-4 g-lg-5">
-        <div class="col-lg-6">
-          <div class="showcase-img-frame">
-            <img data-product-image="kursi-santai-kala" alt="Kursi Santai Bambu Kala" class="showcase-img" loading="lazy">
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="showcase-text-area">
-            <span class="showcase-category">Perabotan</span>
-            <h3 class="showcase-title">Kursi Santai Bambu Kala</h3>
-            <p class="showcase-price" data-product-price="kursi-santai-kala">Rp 1.250.000</p>
-            
-            <div class="showcase-desc-fade">
-              <p data-product-description="kursi-santai-kala"></p>
+      <template id="showcaseItemTemplate">
+        <a class="showcase-item row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <div class="showcase-img-frame">
+              <img class="showcase-img" loading="lazy" alt="">
             </div>
-            
-            <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
           </div>
-        </div>
-      </a>
+          <div class="col-lg-6">
+            <div class="showcase-text-area">
+              <span class="showcase-category"></span>
+              <h3 class="showcase-title"></h3>
+              <p class="showcase-price"></p>
 
-      <!-- PRODUK 3 (Gambar Kiri, Deskripsi Kanan) -->
-      <a href="detail-produk.html?produk=vas-kriya-tirta" class="showcase-item row align-items-center g-4 g-lg-5">
-        <div class="col-lg-6">
-          <div class="showcase-img-frame">
-            <img data-product-image="vas-kriya-tirta" alt="Vas Kriya Anyam Tirta" class="showcase-img" loading="lazy">
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="showcase-text-area">
-            <span class="showcase-category">Seni Kriya</span>
-            <h3 class="showcase-title">Vas Kriya Anyam Tirta</h3>
-            <p class="showcase-price" data-product-price="vas-kriya-tirta">Rp 280.000</p>
-            
-            <div class="showcase-desc-fade">
-              <p data-product-description="vas-kriya-tirta"></p>
-            </div>
-            
-            <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
-          </div>
-        </div>
-      </a>
+              <div class="showcase-desc-fade">
+                <p></p>
+              </div>
 
-      <!-- PRODUK 4 (Gambar Kanan, Deskripsi Kiri) -->
-      <a href="detail-produk.html?produk=meja-kopi-teduh" class="showcase-item row align-items-center flex-lg-row-reverse g-4 g-lg-5">
-        <div class="col-lg-6">
-          <div class="showcase-img-frame">
-            <img data-product-image="meja-kopi-teduh" alt="Meja Kopi Rendah Teduh" class="showcase-img" loading="lazy">
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="showcase-text-area">
-            <span class="showcase-category">Perabotan</span>
-            <h3 class="showcase-title">Meja Kopi Rendah Teduh</h3>
-            <p class="showcase-price" data-product-price="meja-kopi-teduh">Rp 980.000</p>
-            
-            <div class="showcase-desc-fade">
-              <p data-product-description="meja-kopi-teduh"></p>
+              <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
             </div>
-            
-            <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
           </div>
-        </div>
-      </a>
-
-      <!-- PRODUK 5 (Gambar Kiri, Deskripsi Kanan) -->
-      <a href="detail-produk.html?produk=partisi-ruang-angin" class="showcase-item row align-items-center g-4 g-lg-5 mb-0">
-        <div class="col-lg-6">
-          <div class="showcase-img-frame">
-            <img data-product-image="partisi-ruang-angin" alt="Partisi Lipat Sekat Angin" class="showcase-img" loading="lazy">
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="showcase-text-area">
-            <span class="showcase-category">Dekorasi & Sekat Ruang</span>
-            <h3 class="showcase-title">Partisi Lipat Sekat Angin</h3>
-            <p class="showcase-price" data-product-price="partisi-ruang-angin">Rp 1.650.000</p>
-            
-            <div class="showcase-desc-fade">
-              <p data-product-description="partisi-ruang-angin"></p>
-            </div>
-            
-            <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
-          </div>
-        </div>
-      </a>
+        </a>
+      </template>
 
     </div>
   </section>
@@ -401,8 +276,9 @@
 
   <!-- Bootstrap 5 JS Bundle Lokal -->
   <script src="assets/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/site-config.js"></script>
   <script src="assets/js/store-data.js"></script>
+  <script src="assets/js/site-config.js"></script>
   <script src="assets/js/cart.js"></script>
+  <script src="assets/js/beranda.js"></script>
 </body>
 </html>

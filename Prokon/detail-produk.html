@@ -52,7 +52,7 @@
         <span id="breadcrumbProduct" aria-current="page">Detail Produk</span>
       </nav>
 
-      <section id="productDetail" class="product-detail-layout" aria-live="polite">
+      <section id="productDetail" class="product-detail-layout" aria-live="polite" hidden>
         <div class="product-detail-image">
           <img id="productImage" alt="">
         </div>
@@ -60,7 +60,7 @@
         <div class="product-detail-info">
           <p class="product-detail-eyebrow">Koleksi Kerajinan Bambu</p>
           <h1 class="product-detail-title" id="productName"></h1>
-          <p class="product-detail-price" id="productPrice"></p>
+          <p class="product-detail-price" id="productPrice" aria-live="polite"></p>
           <div class="product-detail-rule"></div>
 
           <h2 class="product-detail-label">Tentang Karya</h2>
@@ -70,6 +70,7 @@
           <p class="product-detail-material" id="productMaterial"></p>
 
           <div class="cart-product-controls product-purchase-controls" data-cart-product-controls>
+            <div class="product-variant-fields" data-product-variant-controls></div>
             <label for="productQuantity">Jumlah</label>
             <div class="product-quantity-control">
               <button type="button" data-product-decrease aria-label="Kurangi jumlah">−</button>
@@ -84,8 +85,8 @@
       </section>
 
       <section id="productNotFound" class="product-not-found text-center py-5" hidden>
-        <p class="product-detail-eyebrow">Karya tidak ditemukan</p>
-        <h1 class="product-detail-title">Produk ini belum tersedia.</h1>
+        <p class="product-detail-eyebrow" id="productNotFoundEyebrow">Karya tidak ditemukan</p>
+        <h1 class="product-detail-title" id="productNotFoundTitle">Produk ini belum tersedia.</h1>
         <p class="product-detail-description">Silakan kembali ke katalog untuk melihat koleksi Bamboo Studio.</p>
         <a class="product-detail-back" href="katalog.html">Lihat katalog <span aria-hidden="true">&rarr;</span></a>
       </section>
@@ -123,30 +124,9 @@
   </footer>
 
   <script src="assets/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/site-config.js"></script>
   <script src="assets/js/store-data.js"></script>
+  <script src="assets/js/site-config.js"></script>
   <script src="assets/js/cart.js"></script>
-  <script>
-    const slug = new URLSearchParams(window.location.search).get('produk');
-    const product = window.BAMBOO_PRODUCTS[slug];
-    const detail = document.getElementById('productDetail');
-    const notFound = document.getElementById('productNotFound');
-
-    if (!product) {
-      detail.hidden = true;
-      notFound.hidden = false;
-    } else {
-      document.title = `${product.name} — Bamboo Studio`;
-      document.getElementById('breadcrumbProduct').textContent = product.name;
-      document.getElementById('productName').textContent = product.name;
-      document.getElementById('productPrice').textContent = window.bambooFormatPrice(product.price);
-      document.getElementById('productDescription').textContent = product.description;
-      document.getElementById('productMaterial').textContent = product.material;
-      const productImage = document.getElementById('productImage');
-      productImage.src = product.image;
-      productImage.alt = product.name;
-      document.querySelector('[data-cart-product-controls]').dataset.productSlug = slug;
-    }
-  </script>
+  <script src="assets/js/detail-produk.js"></script>
 </body>
 </html>
