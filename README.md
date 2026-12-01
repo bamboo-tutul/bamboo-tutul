@@ -18,7 +18,7 @@ Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanp
     ├── detail-produk.html     # ?produk=<slug>
     ├── contact.html
     ├── dokumenter.html
-    ├── admin/                 # halaman tim proyek: /admin (kelompok F), /admin/g, /admin/j
+    ├── admin/                 # halaman tim proyek: /admin/f, /admin/g, /admin/j (/admin diarahkan ke /admin/f)
     ├── data/
     │   ├── products.json      # DIBUAT OTOMATIS oleh scripts/build-data.mjs (tidak di-commit)
     │   └── site.json          # DIBUAT OTOMATIS dari content/settings (tidak di-commit)
