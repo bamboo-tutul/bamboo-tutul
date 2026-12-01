@@ -1,31 +1,31 @@
 {
   "heroSlides": [
     {
-      "image": "assets/img/hero/hero-lentera-senja.svg",
-      "alt": "Lentera anyaman bambu di ruang bernuansa hangat",
-      "heading": "Lentera Anyam Senja",
-      "subheadline": "Cahaya hangat alami yang menenangkan ruang istirahatmu.",
-      "caption": "Anyaman tangan presisi dari bambu petung pilihan dengan serat halus dan ketahanan jangka panjang.",
-      "buttonLabel": "Pelajari lebih lanjut",
+      "image": "assets/img/hero/workshop-bubut.jpg",
+      "alt": "Pengrajin membubut bambu dengan mesin di workshop Bamboo Tutul",
+      "heading": "Kap Lampu Bambu Buatan Tangan",
+      "subheadline": "Dibentuk satu per satu di workshop kami di Magelang.",
+      "caption": "Setiap kap lampu melalui proses bubut, rakit, dan finishing oleh pengrajin lokal.",
+      "buttonLabel": "Lihat katalog",
       "buttonLink": "katalog.html"
     },
     {
-      "image": "assets/img/hero/hero-ruang-santai.svg",
-      "alt": "Kursi santai dan meja bambu di sudut ruang",
-      "heading": "Seri Ruang Santai",
-      "subheadline": "Perabotan organik dengan siluet ringan & ergonomis.",
-      "caption": "Dirancang menyatu dengan pencahayaan alami rumah tanpa kesan berat atau kaku.",
-      "buttonLabel": "Jelajahi koleksi",
-      "buttonLink": "katalog.html"
-    },
-    {
-      "image": "assets/img/hero/hero-kriya-tangan.svg",
-      "alt": "Partisi anyaman bambu dan tanaman di ruang alami",
+      "image": "assets/img/hero/pengrajin-bambu.jpg",
+      "alt": "Pengrajin merapikan kap lampu bambu di workshop",
       "heading": "Kriya Tangan Lokal",
       "subheadline": "Setiap bilah menyimpan cerita ketekunan pengrajin.",
-      "caption": "Proses pengolahan alami dari pemilihan batang hingga sentuhan akhir ramah lingkungan.",
+      "caption": "Proses pengolahan alami dari pemilihan batang hingga sentuhan akhir.",
       "buttonLabel": "Lihat dokumenter",
       "buttonLink": "dokumenter.html"
+    },
+    {
+      "image": "assets/img/hero/kap-lampu-dijemur.jpg",
+      "alt": "Deretan kap lampu bambu yang sedang dijemur",
+      "heading": "Koleksi Lampu Gantung",
+      "subheadline": "Eclipse, Kèndhil, Cincin, dan model lainnya.",
+      "caption": "Tersedia berbagai ukuran, mulai diameter 25 cm. Pesan langsung lewat WhatsApp.",
+      "buttonLabel": "Jelajahi koleksi",
+      "buttonLink": "katalog.html"
     }
   ]
 }
