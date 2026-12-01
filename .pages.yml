@@ -7,11 +7,13 @@ media:
     input: public/assets/img/products
     output: assets/img/products
     extensions: [jpg, jpeg, png, webp]
+    rename: safe
   - name: hero
     label: Gambar hero beranda
     input: public/assets/img/hero
     output: assets/img/hero
     extensions: [jpg, jpeg, png, webp]
+    rename: safe
 
 content:
   - name: produk
@@ -22,9 +24,12 @@ content:
     fields:
       - name: products
         label: Daftar produk
-        description: Urutan di sini = urutan tampil di katalog (nomor 01, 02, ... dibuat otomatis).
+        description: Urutan di sini = urutan tampil di katalog (nomor 01, 02, ... dibuat otomatis). Geser ikon titik-titik untuk mengubah urutan.
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.name}'
         fields:
           - name: name
             label: Nama produk
@@ -32,9 +37,8 @@ content:
             required: true
           - name: slug
             label: Slug (alamat halaman)
-            description: Huruf kecil, angka, dan tanda hubung saja, contoh "kursi-santai-kala". Jangan diubah setelah produk tayang, agar tautan dan keranjang pembeli tidak rusak.
+            description: Boleh dikosongkan, nanti dibuat otomatis dari nama. Jika diisi, gunakan huruf kecil, angka, dan tanda hubung, contoh "kursi-santai-kala". Isi slug agar alamat halaman tetap sama walau nama produk diganti.
             type: string
-            required: true
           - name: category
             label: Kategori
             description: Tampil di etalase beranda, contoh "Perabotan".
@@ -72,7 +76,10 @@ content:
             label: Pilihan varian
             description: Kosongkan jika produk tidak punya varian.
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.label} — Rp {fields.price}'
             fields:
               - name: label
                 label: Nama pilihan
@@ -137,7 +144,10 @@ content:
       - name: heroSlides
         label: Slide hero beranda
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'Slide {index}: {fields.heading}'
         fields:
           - name: image
             label: Gambar
