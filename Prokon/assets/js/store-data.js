@@ -157,7 +157,7 @@
     .then(([productData, siteData]) => ({ ...normalizeProducts(productData), site: normalizeSite(siteData) }));
 
   ready.catch((error) => {
-    console.error('Data situs Bamboo Studio gagal dimuat. Jika halaman dibuka langsung dari file (file://), jalankan lewat server lokal.', error);
+    console.error('Data situs gagal dimuat. Jika halaman dibuka langsung dari file (file://), jalankan lewat server lokal.', error);
   });
 
   const findOption = (product, optionKey) => product.options.find((option) => option.label === optionKey);

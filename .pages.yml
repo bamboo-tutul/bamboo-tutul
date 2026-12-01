@@ -1,4 +1,4 @@
-# Konfigurasi admin Pages CMS (https://pagescms.org) untuk situs Bamboo Studio.
+# Konfigurasi admin Pages CMS (https://pagescms.org) untuk situs Bamboo Tutul.
 # Semua path relatif terhadap root repo; situs sendiri ada di folder Prokon/.
 
 media:
@@ -92,6 +92,7 @@ content:
     fields:
       - name: brandName
         label: Nama toko
+        description: Tampil di logo teks, hero, footer, copyright, judul tab browser, dan pesan checkout WhatsApp. Pesan pembuka WhatsApp di bawah berisi nama toko juga, jadi ubah manual bila nama diganti.
         type: string
         required: true
       - name: whatsappNumber

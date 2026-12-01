@@ -47,7 +47,7 @@
     container.hidden = container.childElementCount === 0;
   }
 
-  function renderProduct(product) {
+  function renderProduct(product, brandName) {
     const priceElement = document.getElementById('productPrice');
     const purchaseControls = document.querySelector('[data-cart-product-controls]');
     const updatePrice = (optionKey) => {
@@ -56,7 +56,7 @@
       purchaseControls.dataset.variantKey = optionKey;
     };
 
-    document.title = `${product.name} — Bamboo Studio`;
+    document.title = brandName ? `${product.name} — ${brandName}` : product.name;
     document.getElementById('breadcrumbProduct').textContent = product.name;
     document.getElementById('productName').textContent = product.name;
     document.getElementById('productDescription').textContent = product.description;
@@ -68,10 +68,10 @@
     detail.hidden = false;
   }
 
-  store.ready.then(({ productMap }) => {
+  store.ready.then(({ productMap, site }) => {
     const slug = new URLSearchParams(window.location.search).get('produk');
     const product = slug ? productMap.get(slug) : undefined;
-    if (product) renderProduct(product);
+    if (product) renderProduct(product, site.brandName);
     else showNotFound();
   }).catch(() => {
     showNotFound('Gagal memuat data', 'Data produk belum dapat dimuat.');

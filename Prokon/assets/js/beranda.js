@@ -19,7 +19,7 @@
     element.hidden = !value;
   }
 
-  function createSlide(slide, index) {
+  function createSlide(slide, index, brandName) {
     const item = heroTemplate.content.firstElementChild.cloneNode(true);
     const image = item.querySelector('.hero-bg-img');
     const button = item.querySelector('.bamboo-pill-cta');
@@ -36,6 +36,7 @@
     }
 
     store.setImage(image, slide.image, slide.alt);
+    if (brandName) item.querySelector('.hero-eyebrow').textContent = brandName;
     setOptionalText(heading, slide.heading);
     setOptionalText(item.querySelector('.hero-subheadline'), slide.subheadline);
     setOptionalText(item.querySelector('.hero-caption'), slide.caption);
@@ -61,12 +62,12 @@
     return indicator;
   }
 
-  function renderHero(slides) {
+  function renderHero(slides, brandName) {
     if (slides.length === 0) {
       heroSection.hidden = true;
       return;
     }
-    heroSlides.replaceChildren(...slides.map(createSlide));
+    heroSlides.replaceChildren(...slides.map((slide, index) => createSlide(slide, index, brandName)));
     const multiple = slides.length > 1;
     heroIndicators.replaceChildren(...(multiple ? slides.map((slide, index) => createIndicator(index)) : []));
     heroIndicators.hidden = !multiple;
@@ -100,7 +101,7 @@
   }
 
   store.ready.then(({ products, site }) => {
-    renderHero(site.heroSlides);
+    renderHero(site.heroSlides, site.brandName);
     renderShowcase(products);
   }).catch(() => {
     heroSection.hidden = true;

@@ -5,7 +5,24 @@
     return;
   }
 
+  // Nama toko yang tertulis di file HTML; diganti otomatis jika nama di data/site.json berbeda.
+  const HTML_BRAND_NAME = 'Bamboo Tutul';
+
+  function applyBrandName(brandName) {
+    if (!brandName || brandName === HTML_BRAND_NAME) return;
+    const swap = (value) => value.split(HTML_BRAND_NAME).join(brandName);
+    document.title = swap(document.title);
+    document.querySelectorAll('[aria-label], [title], [alt], meta[name="description"]').forEach((element) => {
+      ['aria-label', 'title', 'alt', 'content'].forEach((attribute) => {
+        const value = element.getAttribute(attribute);
+        if (value && value.includes(HTML_BRAND_NAME)) element.setAttribute(attribute, swap(value));
+      });
+    });
+  }
+
   store.ready.then(({ site }) => {
+    applyBrandName(site.brandName);
+
     const staticUrls = {
       instagram: site.instagramUrl,
       mapsDirections: site.mapsDirectionsUrl,

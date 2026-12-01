@@ -9,7 +9,7 @@
 
   const navContainer = document.querySelector('.bamboo-navbar > .container');
   if (!navContainer) {
-    console.error('Kontainer navigasi Bamboo Studio tidak ditemukan.');
+    console.error('Kontainer navigasi tidak ditemukan.');
     return;
   }
 
@@ -148,7 +148,7 @@
 
   function buildCheckoutMessage() {
     const lines = [
-      `Halo ${siteConfig.brandName || 'Bamboo Studio'}!`,
+      `Halo${siteConfig.brandName ? ` ${siteConfig.brandName}` : ''}!`,
       '',
       'Saya mau pesan produk berikut ya:'
     ];
