@@ -25,23 +25,36 @@ body {
   padding-bottom: 0.7rem;
 }
 
+/* Logo teks Bamboo Tutul (lebar mengikuti tinggi) */
 .brand-logo {
-  width: 36px;
-  height: 36px;
-  object-fit: cover;
-  border-radius: 10px;
+  display: block;
+  width: auto;
+  height: 44px;
   transition: transform 0.25s ease;
 }
 
 .brand-logo-sm {
-  width: 30px;
-  height: 30px;
-  object-fit: cover;
-  border-radius: 8px;
+  height: 34px;
 }
 
 .navbar-brand:hover .brand-logo {
-  transform: scale(1.05);
+  transform: scale(1.03);
+}
+
+.footer-logo {
+  display: block;
+  width: auto;
+  height: 56px;
+}
+
+@media (max-width: 575.98px) {
+  .brand-logo {
+    height: 34px;
+  }
+
+  .footer-logo {
+    height: 48px;
+  }
 }
 
 .brand-text {
