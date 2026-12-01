@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kenali proses di balik kerajinan bambu Bamboo Tutul.">
-  <title>Dokumenter — Bamboo Tutul</title>
+  <meta name="description" content="Detail produk kerajinan bambu Bamboo Tutul.">
+  <title>Detail Produk — Bamboo Tutul</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="product-detail-body">
   <nav class="navbar navbar-expand-lg sticky-top bamboo-navbar">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="index.html">
         <span class="brand-text" data-site-text="brandName">Bamboo Tutul</span>
       </a>
+
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#bambooOffcanvas" aria-controls="bambooOffcanvas" aria-label="Buka navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
+
       <div class="offcanvas offcanvas-end bamboo-offcanvas" tabindex="-1" id="bambooOffcanvas" aria-labelledby="bambooOffcanvasLabel">
         <div class="offcanvas-header border-bottom">
           <div class="d-flex align-items-center gap-2" id="bambooOffcanvasLabel">
@@ -31,72 +33,62 @@
         <div class="offcanvas-body align-items-center">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog Produk</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="katalog.html">Katalog Produk</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="dokumenter.html">Dokumenter</a></li>
+            <li class="nav-item"><a class="nav-link" href="dokumenter.html">Dokumenter</a></li>
           </ul>
         </div>
       </div>
     </div>
   </nav>
 
-  <main class="documentary-page">
+  <main class="product-detail-page py-4">
     <div class="container">
-      <section class="documentary-hero">
-        <div class="documentary-hero-copy">
-          <p class="editorial-eyebrow mb-3">CATATAN DARI WORKSHOP</p>
-          <h1 class="documentary-title">Dari bahan alami, dirangkai dengan tangan.</h1>
-          <p class="documentary-lead">Setiap karya dimulai dari mengenali karakter bambu. Lewat proses yang teliti, bahan alami dibentuk menjadi benda yang berguna dan terasa dekat dengan keseharian.</p>
-          <a class="contact-primary-link" href="#proses">Jelajahi proses <span aria-hidden="true">&darr;</span></a>
+      <nav class="product-breadcrumb mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="katalog.html">Katalog Produk</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumbProduct" aria-current="page">Detail Produk</span>
+      </nav>
+
+      <section id="productDetail" class="product-detail-layout" aria-live="polite" hidden>
+        <div class="product-detail-image">
+          <img id="productImage" alt="">
         </div>
-        <div class="documentary-art" aria-hidden="true">
-          <span class="documentary-art-index">STUDIO NOTES / 01</span>
-          <span class="documentary-art-stem documentary-art-stem-one"></span>
-          <span class="documentary-art-stem documentary-art-stem-two"></span>
-          <span class="documentary-art-leaf documentary-art-leaf-one"></span>
-          <span class="documentary-art-leaf documentary-art-leaf-two"></span>
-          <span class="documentary-art-caption">Material alami.<br>Sentuhan manusia.</span>
+
+        <div class="product-detail-info">
+          <p class="product-detail-eyebrow">Koleksi Kerajinan Bambu</p>
+          <h1 class="product-detail-title" id="productName"></h1>
+          <p class="product-detail-price" id="productPrice" aria-live="polite"></p>
+          <div class="product-detail-rule"></div>
+
+          <h2 class="product-detail-label">Tentang Karya</h2>
+          <p class="product-detail-description" id="productDescription"></p>
+
+          <h2 class="product-detail-label">Material</h2>
+          <p class="product-detail-material" id="productMaterial"></p>
+
+          <div class="cart-product-controls product-purchase-controls" data-cart-product-controls>
+            <div class="product-variant-fields" data-product-variant-controls></div>
+            <label for="productQuantity">Jumlah</label>
+            <div class="product-quantity-control">
+              <button type="button" data-product-decrease aria-label="Kurangi jumlah">−</button>
+              <input id="productQuantity" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="Jumlah pcs">
+              <button type="button" data-product-increase aria-label="Tambah jumlah">+</button>
+            </div>
+            <button type="button" class="product-add-button" data-cart-add-detail>Tambah ke keranjang</button>
+          </div>
+
+          <a class="product-detail-back" href="katalog.html">Kembali ke katalog <span aria-hidden="true">&rarr;</span></a>
         </div>
       </section>
 
-      <section class="documentary-intro" aria-labelledby="processHeading">
-        <div>
-          <p class="editorial-eyebrow mb-2">DENGAN PENUH PERHATIAN</p>
-          <h2 class="documentary-section-title" id="processHeading">Proses di balik setiap karya.</h2>
-        </div>
-        <p class="documentary-intro-copy">Dari pemilihan batang hingga sentuhan akhir, setiap tahap memberi ruang bagi karakter bambu untuk tetap terlihat.</p>
-      </section>
-
-      <ol class="documentary-steps" id="proses">
-        <li class="documentary-step">
-          <span class="documentary-step-number">01</span>
-          <h3>Memilih bahan</h3>
-          <p>Bambu dipilih dengan memperhatikan karakter serat dan kebutuhan bentuk dari karya yang akan dibuat.</p>
-        </li>
-        <li class="documentary-step">
-          <span class="documentary-step-number">02</span>
-          <h3>Menyiapkan bentuk</h3>
-          <p>Bahan dipersiapkan dan disesuaikan agar siap dirangkai, tanpa menghilangkan keunikan serat alaminya.</p>
-        </li>
-        <li class="documentary-step">
-          <span class="documentary-step-number">03</span>
-          <h3>Merangkai dengan tangan</h3>
-          <p>Teknik anyam dan sambungan dikerjakan dengan cermat untuk membentuk karya yang fungsional.</p>
-        </li>
-        <li class="documentary-step">
-          <span class="documentary-step-number">04</span>
-          <h3>Sentuhan akhir</h3>
-          <p>Finishing menjadi tahap akhir untuk menonjolkan keindahan bahan dan menyiapkan karya untuk digunakan.</p>
-        </li>
-      </ol>
-
-      <section class="documentary-closing">
-        <p class="editorial-eyebrow mb-2">KARYA UNTUK KESEHARIAN</p>
-        <h2>Tak ada dua serat yang benar-benar sama.</h2>
-        <div class="documentary-closing-actions">
-          <a href="katalog.html">Lihat koleksi <span aria-hidden="true">&rarr;</span></a>
-          <a href="contact.html">Bicara dengan kami <span aria-hidden="true">&rarr;</span></a>
-        </div>
+      <section id="productNotFound" class="product-not-found text-center py-5" hidden>
+        <p class="product-detail-eyebrow" id="productNotFoundEyebrow">Karya tidak ditemukan</p>
+        <h1 class="product-detail-title" id="productNotFoundTitle">Produk ini belum tersedia.</h1>
+        <p class="product-detail-description">Silakan kembali ke katalog untuk melihat koleksi <span data-site-text="brandName">Bamboo Tutul</span>.</p>
+        <a class="product-detail-back" href="katalog.html">Lihat katalog <span aria-hidden="true">&rarr;</span></a>
       </section>
     </div>
   </main>
@@ -131,9 +123,10 @@
     </div>
   </footer>
 
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="assets/js/store-data.js"></script>
   <script src="assets/js/site-config.js"></script>
   <script src="assets/js/cart.js"></script>
+  <script src="assets/js/pages/detail-produk.js"></script>
 </body>
 </html>

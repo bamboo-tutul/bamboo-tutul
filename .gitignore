@@ -1,0 +1,8 @@
+# Editor dan sistem operasi
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Hasil tes browser
+.playwright-mcp/

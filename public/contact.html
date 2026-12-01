@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Detail produk kerajinan bambu Bamboo Tutul.">
-  <title>Detail Produk — Bamboo Tutul</title>
+  <meta name="description" content="Hubungi Bamboo Tutul untuk informasi produk, pesanan khusus, dan kunjungan studio.">
+  <title>Contact Us — Bamboo Tutul</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="product-detail-body">
+<body>
   <nav class="navbar navbar-expand-lg sticky-top bamboo-navbar">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="index.html">
         <span class="brand-text" data-site-text="brandName">Bamboo Tutul</span>
       </a>
-
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#bambooOffcanvas" aria-controls="bambooOffcanvas" aria-label="Buka navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="offcanvas offcanvas-end bamboo-offcanvas" tabindex="-1" id="bambooOffcanvas" aria-labelledby="bambooOffcanvasLabel">
         <div class="offcanvas-header border-bottom">
           <div class="d-flex align-items-center gap-2" id="bambooOffcanvasLabel">
@@ -33,8 +31,8 @@
         <div class="offcanvas-body align-items-center">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="katalog.html">Katalog Produk</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog Produk</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact Us</a></li>
             <li class="nav-item"><a class="nav-link" href="dokumenter.html">Dokumenter</a></li>
           </ul>
         </div>
@@ -42,53 +40,62 @@
     </div>
   </nav>
 
-  <main class="product-detail-page py-4">
+  <main class="contact-page">
     <div class="container">
-      <nav class="product-breadcrumb mb-4" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="katalog.html">Katalog Produk</a>
-        <span aria-hidden="true">/</span>
-        <span id="breadcrumbProduct" aria-current="page">Detail Produk</span>
-      </nav>
-
-      <section id="productDetail" class="product-detail-layout" aria-live="polite" hidden>
-        <div class="product-detail-image">
-          <img id="productImage" alt="">
+      <section class="contact-hero">
+        <div class="contact-hero-copy">
+          <p class="editorial-eyebrow mb-3">RUANG UNTUK BERBINCANG</p>
+          <h1 class="contact-title">Ada ruang yang ingin kamu hangatkan?</h1>
+          <p class="contact-lead">Tanyakan tentang koleksi kami, diskusikan pesanan khusus, atau rencanakan kunjungan ke studio. Kami akan senang membantu.</p>
+          <a class="contact-primary-link" data-site-link="whatsapp" data-whatsapp-message="inquiry" target="_blank" rel="noopener noreferrer">
+            Mulai percakapan <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
+        <aside class="contact-hero-note">
+          <span class="contact-note-index">01 / CONTACT</span>
+          <p class="contact-note-title">Dibuat dengan tangan, dipilih dengan hati.</p>
+          <p class="contact-note-copy">Setiap pertanyaan tentang material, ukuran, atau kebutuhan ruang bisa menjadi awal dari karya yang tepat untukmu.</p>
+        </aside>
+      </section>
 
-        <div class="product-detail-info">
-          <p class="product-detail-eyebrow">Koleksi Kerajinan Bambu</p>
-          <h1 class="product-detail-title" id="productName"></h1>
-          <p class="product-detail-price" id="productPrice" aria-live="polite"></p>
-          <div class="product-detail-rule"></div>
+      <section class="contact-studio-section" aria-labelledby="studioHeading">
+        <div class="contact-studio-info">
+          <p class="editorial-eyebrow mb-2">KUNJUNGI KAMI</p>
+          <h2 class="contact-section-title" id="studioHeading">Singgah di studio.</h2>
 
-          <h2 class="product-detail-label">Tentang Karya</h2>
-          <p class="product-detail-description" id="productDescription"></p>
-
-          <h2 class="product-detail-label">Material</h2>
-          <p class="product-detail-material" id="productMaterial"></p>
-
-          <div class="cart-product-controls product-purchase-controls" data-cart-product-controls>
-            <div class="product-variant-fields" data-product-variant-controls></div>
-            <label for="productQuantity">Jumlah</label>
-            <div class="product-quantity-control">
-              <button type="button" data-product-decrease aria-label="Kurangi jumlah">−</button>
-              <input id="productQuantity" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="Jumlah pcs">
-              <button type="button" data-product-increase aria-label="Tambah jumlah">+</button>
-            </div>
-            <button type="button" class="product-add-button" data-cart-add-detail>Tambah ke keranjang</button>
+          <div class="contact-info-block">
+            <h3>Alamat Studio</h3>
+            <p data-site-text="studioAddress"></p>
+            <a data-site-link="mapsDirections" target="_blank" rel="noopener noreferrer">Lihat petunjuk arah <span aria-hidden="true">&rarr;</span></a>
           </div>
 
-          <a class="product-detail-back" href="katalog.html">Kembali ke katalog <span aria-hidden="true">&rarr;</span></a>
+          <div class="contact-info-block">
+            <h3>Jam Operasional</h3>
+            <p><span data-site-text="openingDays"></span><br><span data-site-text="openingHours"></span></p>
+          </div>
+
+          <div class="contact-info-block contact-info-block-last">
+            <h3>Ikuti cerita studio</h3>
+            <p>Lihat kabar terbaru dan karya yang sedang kami kerjakan.</p>
+            <a data-site-link="instagram" target="_blank" rel="noopener noreferrer"><span data-site-text="instagramHandle"></span> <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+
+        <div class="contact-map-frame">
+          <iframe
+            data-site-map-embed
+            title="Lokasi studio Bamboo Tutul di Magelang"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
       </section>
 
-      <section id="productNotFound" class="product-not-found text-center py-5" hidden>
-        <p class="product-detail-eyebrow" id="productNotFoundEyebrow">Karya tidak ditemukan</p>
-        <h1 class="product-detail-title" id="productNotFoundTitle">Produk ini belum tersedia.</h1>
-        <p class="product-detail-description">Silakan kembali ke katalog untuk melihat koleksi <span data-site-text="brandName">Bamboo Tutul</span>.</p>
-        <a class="product-detail-back" href="katalog.html">Lihat katalog <span aria-hidden="true">&rarr;</span></a>
+      <section class="contact-closing">
+        <p class="editorial-eyebrow mb-2">PESANAN PERSONAL</p>
+        <h2>Ruangmu punya cerita sendiri.</h2>
+        <a data-site-link="whatsapp" data-whatsapp-message="customOrder" target="_blank" rel="noopener noreferrer">Diskusikan pesanan khusus <span aria-hidden="true">&rarr;</span></a>
       </section>
     </div>
   </main>
@@ -123,10 +130,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="assets/js/store-data.js"></script>
   <script src="assets/js/site-config.js"></script>
   <script src="assets/js/cart.js"></script>
-  <script src="assets/js/detail-produk.js"></script>
 </body>
 </html>

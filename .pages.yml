@@ -1,15 +1,15 @@
 # Konfigurasi admin Pages CMS (https://pagescms.org) untuk situs Bamboo Tutul.
-# Semua path relatif terhadap root repo; situs sendiri ada di folder Prokon/.
+# Semua path relatif terhadap root repo; situs sendiri ada di folder public/.
 
 media:
   - name: produk
     label: Foto produk
-    input: Prokon/assets/img/products
+    input: public/assets/img/products
     output: assets/img/products
     extensions: [jpg, jpeg, png, webp]
   - name: hero
     label: Gambar hero beranda
-    input: Prokon/assets/img/hero
+    input: public/assets/img/hero
     output: assets/img/hero
     extensions: [jpg, jpeg, png, webp]
 
@@ -17,7 +17,7 @@ content:
   - name: produk
     label: Produk
     type: file
-    path: Prokon/data/products.json
+    path: public/data/products.json
     format: json
     fields:
       - name: products
@@ -87,7 +87,7 @@ content:
   - name: pengaturan
     label: Pengaturan situs
     type: file
-    path: Prokon/data/site.json
+    path: public/data/site.json
     format: json
     fields:
       - name: brandName
