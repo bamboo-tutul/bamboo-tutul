@@ -1,6 +1,6 @@
 // Menyusun data situs dari isi yang diedit lewat Pages CMS (folder content/):
 // - content/products/*.json (satu file per produk) -> public/data/products.json
-// - content/settings/*.json (toko, lokasi, beranda) -> public/data/site.json
+// - content/settings/*.json (toko, lokasi, beranda, dokumenter) -> public/data/site.json
 // Slug produk = nama file tanpa .json. Urutan katalog mengikuti field "order", lalu nama.
 // Dijalankan otomatis oleh Cloudflare Pages (build command) dan manual sebelum tes lokal.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const productsDir = join(root, 'content', 'products');
 const settingsDir = join(root, 'content', 'settings');
 const outputDir = join(root, 'public', 'data');
-const SETTINGS_FILES = ['toko.json', 'lokasi.json', 'beranda.json'];
+const SETTINGS_FILES = ['toko.json', 'lokasi.json', 'beranda.json', 'dokumenter.json'];
 const errors = [];
 
 function readJson(dir, file) {

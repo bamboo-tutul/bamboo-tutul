@@ -10,7 +10,7 @@ Situs katalog kerajinan bambu Bamboo Tutul: HTML, CSS, dan JavaScript biasa tanp
 ├── README.md
 ├── content/
 │   ├── products/              # satu file JSON per produk (nama file = slug)
-│   └── settings/              # toko.json, lokasi.json, beranda.json
+│   └── settings/              # toko.json, lokasi.json, beranda.json, dokumenter.json
 ├── scripts/build-data.mjs     # menyusun content/ menjadi public/data/*.json
 └── public/                    # folder situs yang di-deploy
     ├── index.html             # beranda
@@ -73,6 +73,7 @@ Login di https://app.pagescms.org dengan akun GitHub yang punya akses tulis ke r
 | Toko & Kontak | `content/settings/toko.json` | nama toko, nomor WhatsApp, akun Instagram, pesan pembuka WhatsApp |
 | Lokasi & Jam Buka | `content/settings/lokasi.json` | alamat, hari dan jam buka, link Google Maps, peta |
 | Slide Beranda | `content/settings/beranda.json` | gambar dan teks slide besar di beranda |
+| Dokumenter | `content/settings/dokumenter.json` | satu link video YouTube (tampil di atas langkah, dibuka lewat tombol) dan langkah proses (tampil 4, lebih dari 4 bisa digeser) |
 
 Isian dibuat longgar agar mudah diisi: nomor WhatsApp boleh ditulis `0857-...` atau `+62 857 ...`, Instagram cukup nama akun (`@bamboo_tutul`, link dibuat otomatis), dan peta boleh ditempel berupa seluruh kode `<iframe>` dari Google Maps.
 

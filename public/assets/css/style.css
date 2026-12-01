@@ -1724,18 +1724,369 @@ body {
   line-height: 1.8;
 }
 
+/* Langkah proses: slider 4 per layar (2 di tablet), tersusun ke bawah di HP */
+.documentary-steps-wrap {
+  padding: 0 0 clamp(3.5rem, 7vw, 6rem);
+}
+
 .documentary-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   gap: 1.5rem;
   margin: 0;
-  padding: 0 0 clamp(3.5rem, 7vw, 6rem);
+  padding: 0;
   list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* ruang untuk animasi naik agar tidak terpotong area geser */
+  padding-bottom: 2rem;
+  margin-bottom: -2rem;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.documentary-steps::-webkit-scrollbar {
+  display: none;
 }
 
 .documentary-step {
+  display: flex;
+  flex: 0 0 calc((100% - 4.5rem) / 4);
+  flex-direction: column;
+  min-width: 0;
   padding-top: 1rem;
   border-top: 1px solid var(--border-sand);
+  scroll-snap-align: start;
+}
+
+.documentary-steps-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.documentary-steps-nav[hidden] {
+  display: none;
+}
+
+.documentary-steps-count {
+  margin-right: 0.4rem;
+  color: var(--text-muted-wood);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.documentary-nav-btn {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--border-sand);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-wood);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.documentary-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent-bamboo);
+  background-color: var(--accent-bamboo);
+  color: #fff;
+}
+
+.documentary-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.documentary-nav-btn:focus-visible {
+  outline: 2px solid var(--accent-bamboo);
+  outline-offset: 3px;
+}
+
+/* Video dokumenter: tombol buka-tutup di atas langkah proses, panel membuka halus, video dalam bingkai */
+.documentary-video-section {
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.documentary-video-section[hidden] {
+  display: none;
+}
+
+.documentary-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 100%;
+  padding: 0.5rem 1.15rem 0.5rem 0.5rem;
+  border: 1px solid var(--border-sand);
+  border-radius: 999px;
+  background-color: var(--nav-surface);
+  color: var(--text-wood);
+  text-align: left;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.documentary-video-toggle:hover {
+  border-color: var(--accent-bamboo);
+  box-shadow: 0 8px 24px rgba(59, 49, 39, 0.08);
+}
+
+.documentary-video-toggle:focus-visible {
+  outline: 2px solid var(--accent-bamboo);
+  outline-offset: 3px;
+}
+
+.documentary-video-toggle-icon {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding-left: 2px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--accent-terracotta);
+  color: #fff;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+/* Denyut halus di ikon play selama video masih tertutup */
+.documentary-video-toggle-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent-terracotta);
+  animation: documentary-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.documentary-video-toggle:hover .documentary-video-toggle-icon {
+  transform: scale(1.06);
+}
+
+.documentary-video-toggle-text {
+  display: grid;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.documentary-video-toggle-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.documentary-video-toggle-hint {
+  color: var(--text-muted-wood);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Tanda + yang berputar menjadi x saat panel terbuka */
+.documentary-video-toggle-plus {
+  position: relative;
+  flex: 0 0 auto;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-left: 0.35rem;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.documentary-video-toggle-plus::before,
+.documentary-video-toggle-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  border-radius: 1px;
+  background-color: currentColor;
+}
+
+.documentary-video-toggle-plus::after {
+  transform: rotate(90deg);
+}
+
+.documentary-video-section.is-open .documentary-video-toggle {
+  border-color: var(--accent-bamboo);
+}
+
+.documentary-video-section.is-open .documentary-video-toggle-icon {
+  background-color: var(--accent-bamboo);
+}
+
+.documentary-video-section.is-open .documentary-video-toggle-icon::after {
+  animation: none;
+  opacity: 0;
+}
+
+.documentary-video-section.is-open .documentary-video-toggle-plus {
+  transform: rotate(135deg);
+}
+
+/* Tinggi panel dianimasikan dari 0 ke tinggi isi (grid 0fr -> 1fr) */
+.documentary-video-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.documentary-video-section.is-open .documentary-video-panel {
+  grid-template-rows: 1fr;
+}
+
+.documentary-video-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Bingkai bertekstur senada dengan ilustrasi di bagian atas halaman */
+.documentary-video-frame {
+  margin-top: 1.25rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--border-sand);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(255, 255, 255, 0.6), transparent 34%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(59, 49, 39, 0.035) 32px 33px),
+    linear-gradient(145deg, #e8dfd1, #d6c6af);
+  opacity: 0;
+  transform: translateY(-14px) scale(0.98);
+  transform-origin: top center;
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.documentary-video-section.is-open .documentary-video-frame {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+.documentary-video-frame-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted-wood);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+}
+
+.documentary-video-frame-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--accent-terracotta);
+}
+
+.documentary-video-frame-caption {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--text-muted-wood);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  text-align: right;
+}
+
+/* Layar video: thumbnail membuka dari tengah, lalu pemutar YouTube memudar masuk di atasnya */
+.documentary-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #2A241E;
+  box-shadow: 0 18px 40px rgba(42, 36, 30, 0.22);
+  clip-path: inset(10% 8% round 3px);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.documentary-video-section.is-open .documentary-video {
+  clip-path: inset(0 round 3px);
+  transition-delay: 0.15s;
+}
+
+.documentary-video-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.documentary-video-section.is-open .documentary-video-thumb {
+  transform: scale(1);
+  transition-delay: 0.15s;
+}
+
+.documentary-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.documentary-video.is-playing iframe {
+  opacity: 1;
+}
+
+@keyframes documentary-pulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* Animasi muncul saat di-scroll / digeser (kelas reveal-ready dipasang oleh dokumenter.js) */
+.reveal-ready .documentary-step,
+.reveal-ready .documentary-video-toggle {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0s),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.reveal-ready .documentary-step.is-visible,
+.reveal-ready .documentary-video-toggle.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .documentary-step,
+  .reveal-ready .documentary-video-toggle,
+  .documentary-video-panel,
+  .documentary-video-frame,
+  .documentary-video,
+  .documentary-video-thumb,
+  .documentary-video iframe {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .documentary-video-toggle-icon::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 .documentary-step-number {
@@ -1788,9 +2139,8 @@ body {
     min-height: 360px;
   }
 
-  .documentary-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2rem;
+  .documentary-step {
+    flex-basis: calc((100% - 1.5rem) / 2);
   }
 }
 
@@ -1820,6 +2170,18 @@ body {
 }
 
 @media (max-width: 575.98px) {
+  .documentary-video-toggle {
+    width: 100%;
+  }
+
+  .documentary-video-toggle-plus {
+    margin-left: auto;
+  }
+
+  .documentary-video-frame-caption {
+    font-size: 0.95rem;
+  }
+
   .contact-hero,
   .documentary-hero {
     padding: 3.25rem 0;
@@ -1848,13 +2210,18 @@ body {
     padding-top: 3rem;
   }
 
-  .documentary-steps {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .documentary-steps-wrap {
     padding-bottom: 3rem;
   }
 
+  .documentary-steps {
+    flex-direction: column;
+    gap: 2.25rem;
+    overflow: visible;
+  }
+
   .documentary-step {
+    flex-basis: auto;
     padding-bottom: 1rem;
   }
 

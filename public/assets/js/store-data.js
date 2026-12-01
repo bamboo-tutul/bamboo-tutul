@@ -36,6 +36,13 @@
     return digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
   }
 
+  // ID video dari berbagai bentuk link YouTube: watch?v=, youtu.be/, /shorts/, /embed/, /live/, atau ID saja.
+  function youtubeId(value) {
+    const url = text(value);
+    const match = url.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/) || url.match(/^([\w-]{11})$/);
+    return match ? match[1] : '';
+  }
+
   // Admin boleh menempel seluruh kode <iframe ...> dari Google Maps; ambil isi src-nya saja.
   function extractEmbedSrc(value) {
     const raw = text(value);
@@ -140,6 +147,18 @@
         buttonLink: safeLink(slide.buttonLink)
       }));
 
+    const documentarySteps = (Array.isArray(data.documentarySteps) ? data.documentarySteps : [])
+      .filter((step, index) => {
+        if (step && isFilledString(step.title)) return true;
+        console.error(`Langkah dokumenter ke-${index + 1} tidak punya judul; langkah dilewati.`);
+        return false;
+      })
+      .map((step) => ({ title: text(step.title), description: text(step.description) }));
+    const documentaryVideoId = youtubeId(data.documentaryVideoUrl);
+    if (text(data.documentaryVideoUrl) && !documentaryVideoId) {
+      console.error(`Link YouTube "${text(data.documentaryVideoUrl)}" tidak dikenali; video dokumenter tidak ditampilkan.`);
+    }
+
     // Admin cukup menulis nama akun Instagram; tautannya dibuat otomatis.
     const instagramName = text(data.instagramHandle).replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '');
     const mapsUrl = safeLink(data.mapsUrl || data.mapsDirectionsUrl);
@@ -158,7 +177,9 @@
       studioAddress: text(data.studioAddress),
       openingDays: text(data.openingDays),
       openingHours: text(data.openingHours),
-      heroSlides
+      heroSlides,
+      documentarySteps,
+      documentaryVideoId
     };
   }
 

@@ -69,28 +69,78 @@
         <p class="documentary-intro-copy">Dari pemilihan batang hingga sentuhan akhir, setiap tahap memberi ruang bagi karakter bambu untuk tetap terlihat.</p>
       </section>
 
-      <ol class="documentary-steps" id="proses">
+      <!-- Satu video dokumenter di atas langkah proses (link diatur di menu Dokumenter admin).
+           Tersembunyi sampai tombol diklik; pemutar YouTube baru dimuat setelah panel terbuka. -->
+      <section class="documentary-video-section" id="documentaryVideoSection" aria-label="Video proses pembuatan" hidden>
+        <button type="button" class="documentary-video-toggle" id="documentaryVideoToggle" aria-expanded="false" aria-controls="documentaryVideoPanel">
+          <span class="documentary-video-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
+          </span>
+          <span class="documentary-video-toggle-text">
+            <span class="documentary-video-toggle-label" data-label-open="Tonton video proses" data-label-close="Tutup video">Tonton video proses</span>
+            <span class="documentary-video-toggle-hint">Lihat langsung pengrajin bekerja di studio</span>
+          </span>
+          <span class="documentary-video-toggle-plus" aria-hidden="true"></span>
+        </button>
+        <div class="documentary-video-panel" id="documentaryVideoPanel" inert>
+          <div class="documentary-video-panel-inner">
+            <div class="documentary-video-frame">
+              <div class="documentary-video-frame-top" aria-hidden="true">
+                <span>STUDIO NOTES / VIDEO</span>
+                <span class="documentary-video-frame-dot"></span>
+              </div>
+              <div class="documentary-video" id="documentaryVideo">
+                <img class="documentary-video-thumb" alt="" width="1280" height="720">
+              </div>
+              <span class="documentary-video-frame-caption" aria-hidden="true">Proses pembuatan &middot; direkam di studio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Langkah proses: diisi dari content/settings/dokumenter.json (menu Dokumenter di admin).
+           Isi statis di bawah hanya cadangan jika data gagal dimuat. -->
+      <div class="documentary-steps-wrap" id="proses">
+        <ol class="documentary-steps" id="documentarySteps" aria-label="Tahapan proses pembuatan">
+          <li class="documentary-step">
+            <span class="documentary-step-number">01</span>
+            <h3>Memilih bahan</h3>
+            <p>Bambu dipilih dengan memperhatikan karakter serat dan kebutuhan bentuk dari karya yang akan dibuat.</p>
+          </li>
+          <li class="documentary-step">
+            <span class="documentary-step-number">02</span>
+            <h3>Menyiapkan bentuk</h3>
+            <p>Bahan dipersiapkan dan disesuaikan agar siap dirangkai, tanpa menghilangkan keunikan serat alaminya.</p>
+          </li>
+          <li class="documentary-step">
+            <span class="documentary-step-number">03</span>
+            <h3>Merangkai dengan tangan</h3>
+            <p>Teknik anyam dan sambungan dikerjakan dengan cermat untuk membentuk karya yang fungsional.</p>
+          </li>
+          <li class="documentary-step">
+            <span class="documentary-step-number">04</span>
+            <h3>Sentuhan akhir</h3>
+            <p>Finishing menjadi tahap akhir untuk menonjolkan keindahan bahan dan menyiapkan karya untuk digunakan.</p>
+          </li>
+        </ol>
+        <div class="documentary-steps-nav" id="documentaryStepsNav" hidden>
+          <span class="documentary-steps-count" id="documentaryStepsCount" aria-live="polite"></span>
+          <button type="button" class="documentary-nav-btn" data-step-prev aria-label="Langkah sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="documentary-nav-btn" data-step-next aria-label="Langkah berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <template id="documentaryStepTemplate">
         <li class="documentary-step">
-          <span class="documentary-step-number">01</span>
-          <h3>Memilih bahan</h3>
-          <p>Bambu dipilih dengan memperhatikan karakter serat dan kebutuhan bentuk dari karya yang akan dibuat.</p>
+          <span class="documentary-step-number"></span>
+          <h3></h3>
+          <p></p>
         </li>
-        <li class="documentary-step">
-          <span class="documentary-step-number">02</span>
-          <h3>Menyiapkan bentuk</h3>
-          <p>Bahan dipersiapkan dan disesuaikan agar siap dirangkai, tanpa menghilangkan keunikan serat alaminya.</p>
-        </li>
-        <li class="documentary-step">
-          <span class="documentary-step-number">03</span>
-          <h3>Merangkai dengan tangan</h3>
-          <p>Teknik anyam dan sambungan dikerjakan dengan cermat untuk membentuk karya yang fungsional.</p>
-        </li>
-        <li class="documentary-step">
-          <span class="documentary-step-number">04</span>
-          <h3>Sentuhan akhir</h3>
-          <p>Finishing menjadi tahap akhir untuk menonjolkan keindahan bahan dan menyiapkan karya untuk digunakan.</p>
-        </li>
-      </ol>
+      </template>
 
       <section class="documentary-closing">
         <p class="editorial-eyebrow mb-2">KARYA UNTUK KESEHARIAN</p>
@@ -137,5 +187,6 @@
   <script src="assets/js/store-data.js"></script>
   <script src="assets/js/site-config.js"></script>
   <script src="assets/js/cart.js"></script>
+  <script src="assets/js/pages/dokumenter.js"></script>
 </body>
 </html>

@@ -229,3 +229,33 @@ content:
             label: Keterangan gambar untuk tunanetra (opsional)
             description: Gambaran singkat isi gambar, contoh "Lentera anyaman bambu di ruang bernuansa hangat".
             type: string
+
+  # ---------------------------------------------------------------- DOKUMENTER
+  - name: dokumenter
+    label: Dokumenter
+    icon: Video01
+    type: file
+    path: content/settings/dokumenter.json
+    format: json
+    fields:
+      - name: documentaryVideoUrl
+        label: Link video YouTube
+        description: Satu video landscape (16:9) yang tampil di atas langkah proses, terbuka saat pengunjung menekan tombol "Tonton video proses". Salin link dari tombol Bagikan di YouTube, contoh https://youtu.be/abc123xyz00. Video boleh berstatus "Tidak publik" (unlisted). Kosongkan untuk menyembunyikan video.
+        type: string
+      - name: documentarySteps
+        label: Langkah proses
+        description: Nomor 01, 02, ... dibuat otomatis sesuai urutan. Di laptop tampil 4 langkah sekaligus; jika lebih dari 4, pengunjung bisa menggesernya. Geser ikon titik-titik untuk mengubah urutan.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.title}'
+        fields:
+          - name: title
+            label: Judul langkah
+            description: Contoh "Memilih bahan".
+            type: string
+            required: true
+          - name: description
+            label: Penjelasan singkat
+            type: text
