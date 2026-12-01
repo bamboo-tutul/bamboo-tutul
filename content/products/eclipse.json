@@ -3,35 +3,35 @@
   "image": "assets/img/products/eclipse.jpg",
   "price": 130000,
   "material": "Kap lampu · Bambu",
-  "description": "Kap lampu gantung Eclipse dari bambu, dibuat tangan oleh pengrajin Bamboo Tutul. Tersedia diameter 30–70 cm. Harga untuk kap lampu bambu saja.",
+  "description": "Kap lampu gantung Eclipse dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 30 – 70 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
   "category": "Lampu Gantung",
   "featured": true,
-  "order": 1,
+  "order": 3,
   "priceEstimated": false,
   "optionsLabel": "Ukuran",
   "options": [
     {
-      "label": "Diameter 30 cm",
+      "label": "D. 30 cm",
       "price": 130000
     },
     {
-      "label": "Diameter 35 cm",
+      "label": "D. 35 cm",
       "price": 150000
     },
     {
-      "label": "Diameter 40 cm",
+      "label": "D. 40 cm",
       "price": 180000
     },
     {
-      "label": "Diameter 50 cm",
+      "label": "D. 50 cm",
       "price": 225000
     },
     {
-      "label": "Diameter 60 cm",
+      "label": "D. 60 cm",
       "price": 280000
     },
     {
-      "label": "Diameter 70 cm",
+      "label": "D. 70 cm",
       "price": 325000
     }
   ]

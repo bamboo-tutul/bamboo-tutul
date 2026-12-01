@@ -3,19 +3,19 @@
   "image": "assets/img/products/pagoda.jpg",
   "price": 385000,
   "material": "Kap lampu · Bambu",
-  "description": "Kap lampu gantung Pagoda dari bambu, dibuat tangan oleh pengrajin Bamboo Tutul. Tersedia diameter 50–60 cm. Harga untuk kap lampu bambu saja.",
+  "description": "Kap lampu gantung Pagoda dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 50 – 60 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
   "category": "Lampu Gantung",
   "featured": true,
-  "order": 5,
+  "order": 11,
   "priceEstimated": false,
   "optionsLabel": "Ukuran",
   "options": [
     {
-      "label": "Diameter 50 cm",
+      "label": "D. 50 cm",
       "price": 385000
     },
     {
-      "label": "Diameter 60 cm",
+      "label": "D. 60 cm",
       "price": 470000
     }
   ]

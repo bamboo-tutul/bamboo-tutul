@@ -1,0 +1,25 @@
+{
+  "name": "UFO",
+  "price": 255000,
+  "material": "Kap lampu · Bambu",
+  "description": "Kap lampu gantung UFO dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 30 – 50 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
+  "category": "Lampu Gantung",
+  "featured": false,
+  "order": 16,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 30 cm",
+      "price": 255000
+    },
+    {
+      "label": "D. 40 cm",
+      "price": 300000
+    },
+    {
+      "label": "D. 50 cm",
+      "price": 345000
+    }
+  ]
+}

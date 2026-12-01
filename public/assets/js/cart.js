@@ -104,7 +104,7 @@
     let removedCount = 0;
     savedCart.forEach((item) => {
       const product = item && typeof item.slug === 'string' ? products.get(item.slug) : undefined;
-      if (!product || !Number.isSafeInteger(item.quantity) || item.quantity < 1) {
+      if (!product || product.priceOnRequest || !Number.isSafeInteger(item.quantity) || item.quantity < 1) {
         removedCount += 1;
         return;
       }
@@ -283,6 +283,11 @@
     if (!product) {
       console.error(`Produk "${slug}" tidak ditemukan; tidak dapat ditambahkan ke keranjang.`);
       feedback.textContent = 'Produk tidak ditemukan. Silakan muat ulang halaman dan coba kembali.';
+      offcanvas.show();
+      return;
+    }
+    if (product.priceOnRequest) {
+      feedback.textContent = `Harga ${product.name} belum tersedia. Silakan tanyakan lewat WhatsApp.`;
       offcanvas.show();
       return;
     }

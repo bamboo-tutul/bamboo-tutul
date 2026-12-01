@@ -1082,6 +1082,15 @@ body {
   color: var(--accent-bamboo);
 }
 
+/* Tombol "Tanya harga via WhatsApp" untuk produk yang belum punya harga */
+.product-ask-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0 1.25rem;
+  text-decoration: none;
+}
+
 .product-purchase-controls {
   align-items: flex-start;
   flex-wrap: wrap;

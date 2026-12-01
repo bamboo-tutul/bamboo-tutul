@@ -81,18 +81,16 @@
       return null;
     }
     const options = normalizeOptions(raw.options, name);
-    if (options.length === 0 && !isPrice(raw.price)) {
-      console.error(`Produk "${name}" tidak punya harga yang valid; produk dilewati.`);
-      return null;
-    }
+    // Produk tanpa harga dan tanpa varian tetap tampil sebagai "Tanya harga" (pesan lewat WhatsApp).
+    const priceOnRequest = options.length === 0 && !isPrice(raw.price);
     const image = text(raw.image);
-    if (!image) console.error(`Produk "${name}" belum punya gambar; memakai gambar cadangan.`);
 
     return {
       slug,
       name,
       category: text(raw.category),
-      price: options.length > 0 ? Math.min(...options.map((option) => option.price)) : raw.price,
+      price: options.length > 0 ? Math.min(...options.map((option) => option.price)) : (priceOnRequest ? null : raw.price),
+      priceOnRequest,
       material: text(raw.material),
       description: text(raw.description),
       image: image || PLACEHOLDER_IMAGE,
@@ -200,6 +198,7 @@
 
     // Harga singkat untuk kartu katalog dan etalase beranda; "Rp" dan angkanya tidak dipisah baris.
     priceSummary(product) {
+      if (product.priceOnRequest) return 'Tanya harga';
       const price = formatPrice(product.price).replace(' ', ' ');
       if (product.options.length > 0) {
         return `${product.priceEstimated ? 'Estimasi mulai' : 'Mulai'} ${price}`;

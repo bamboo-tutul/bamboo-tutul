@@ -1,0 +1,21 @@
+{
+  "name": "Globe",
+  "price": 270000,
+  "material": "Kap lampu · Bambu",
+  "description": "Kap lampu gantung Globe dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 40 – 60 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
+  "category": "Lampu Gantung",
+  "featured": false,
+  "order": 15,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 40 cm",
+      "price": 270000
+    },
+    {
+      "label": "D. 60 cm",
+      "price": 365000
+    }
+  ]
+}

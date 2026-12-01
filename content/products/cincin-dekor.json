@@ -1,0 +1,25 @@
+{
+  "name": "Cincin Dekor",
+  "price": 200000,
+  "material": "Kap lampu · Bambu",
+  "description": "Kap lampu gantung Cincin Dekor dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 30 – 45 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
+  "category": "Lampu Gantung",
+  "featured": false,
+  "order": 18,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 30 cm",
+      "price": 200000
+    },
+    {
+      "label": "D. 40 cm",
+      "price": 250000
+    },
+    {
+      "label": "D. 45 cm",
+      "price": 275000
+    }
+  ]
+}

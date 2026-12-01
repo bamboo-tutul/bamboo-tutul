@@ -3,7 +3,7 @@
   "image": "assets/img/products/gentong-bowl.jpg",
   "price": 160000,
   "material": "Kap lampu · Bambu",
-  "description": "Kap lampu gantung Gentong Bowl dari bambu, dibuat tangan oleh pengrajin Bamboo Tutul. Tersedia diameter 25–70 cm. Harga untuk kap lampu bambu saja.",
+  "description": "Kap lampu gantung Gentong Bowl dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 25 – 70 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
   "category": "Lampu Gantung",
   "featured": true,
   "order": 2,
@@ -11,27 +11,27 @@
   "optionsLabel": "Ukuran",
   "options": [
     {
-      "label": "Diameter 25 cm",
+      "label": "D. 25 cm",
       "price": 160000
     },
     {
-      "label": "Diameter 30 cm",
+      "label": "D. 30 cm",
       "price": 200000
     },
     {
-      "label": "Diameter 35 cm",
+      "label": "D. 35 cm",
       "price": 230000
     },
     {
-      "label": "Diameter 50 cm",
+      "label": "D. 50 cm",
       "price": 265000
     },
     {
-      "label": "Diameter 60 cm",
+      "label": "D. 60 cm",
       "price": 300000
     },
     {
-      "label": "Diameter 70 cm",
+      "label": "D. 70 cm",
       "price": 330000
     }
   ]

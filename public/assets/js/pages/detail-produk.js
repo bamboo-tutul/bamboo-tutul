@@ -47,7 +47,24 @@
     container.hidden = container.childElementCount === 0;
   }
 
-  function renderProduct(product, brandName) {
+  // Produk tanpa harga: ganti kontrol keranjang dengan tombol tanya harga lewat WhatsApp.
+  function renderPriceOnRequest(product, site) {
+    const purchaseControls = document.querySelector('[data-cart-product-controls]');
+    document.getElementById('productPrice').textContent = 'Harga: tanya lewat WhatsApp';
+    purchaseControls.hidden = true;
+    if (!site.whatsappNumber) return;
+    const message = `Halo${site.brandName ? ` ${site.brandName}` : ''}, saya ingin menanyakan harga ${product.name}.`;
+    const askButton = document.createElement('a');
+    askButton.className = 'product-add-button product-ask-button';
+    askButton.href = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    askButton.target = '_blank';
+    askButton.rel = 'noopener noreferrer';
+    askButton.textContent = 'Tanya harga via WhatsApp';
+    purchaseControls.after(askButton);
+  }
+
+  function renderProduct(product, site) {
+    const brandName = site.brandName;
     const priceElement = document.getElementById('productPrice');
     const purchaseControls = document.querySelector('[data-cart-product-controls]');
     const updatePrice = (optionKey) => {
@@ -63,15 +80,19 @@
     document.getElementById('productMaterial').textContent = product.material;
     store.setImage(document.getElementById('productImage'), product.image, product.name);
     purchaseControls.dataset.productSlug = product.slug;
-    renderOptions(product, updatePrice);
-    updatePrice(store.defaultOptionKey(product));
+    if (product.priceOnRequest) {
+      renderPriceOnRequest(product, site);
+    } else {
+      renderOptions(product, updatePrice);
+      updatePrice(store.defaultOptionKey(product));
+    }
     detail.hidden = false;
   }
 
   store.ready.then(({ productMap, site }) => {
     const slug = new URLSearchParams(window.location.search).get('produk');
     const product = slug ? productMap.get(slug) : undefined;
-    if (product) renderProduct(product, site.brandName);
+    if (product) renderProduct(product, site);
     else showNotFound();
   }).catch(() => {
     showNotFound('Gagal memuat data', 'Data produk belum dapat dimuat.');

@@ -1,0 +1,37 @@
+{
+  "name": "Keong",
+  "price": 130000,
+  "material": "Kap lampu · Bambu",
+  "description": "Kap lampu gantung Keong dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 30 – 70 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
+  "category": "Lampu Gantung",
+  "featured": false,
+  "order": 4,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 30 cm",
+      "price": 130000
+    },
+    {
+      "label": "D. 35 cm",
+      "price": 150000
+    },
+    {
+      "label": "D. 40 cm",
+      "price": 180000
+    },
+    {
+      "label": "D. 50 cm",
+      "price": 225000
+    },
+    {
+      "label": "D. 60 cm",
+      "price": 280000
+    },
+    {
+      "label": "D. 70 cm",
+      "price": 325000
+    }
+  ]
+}

@@ -50,7 +50,7 @@ content:
           media: foto-produk
       - name: price
         label: Harga (Rp)
-        description: Tulis angka saja tanpa titik, contoh 345000. Jika produk punya varian di bawah, harga diambil dari varian.
+        description: Tulis angka saja tanpa titik, contoh 345000. Jika produk punya varian di bawah, harga diambil dari varian. Kosongkan jika harga belum ada; situs menampilkan "Tanya harga" dengan tombol WhatsApp.
         type: number
         options:
           min: 0

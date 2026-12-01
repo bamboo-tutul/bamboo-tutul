@@ -1,0 +1,25 @@
+{
+  "name": "Mirror",
+  "price": 375000,
+  "material": "Bingkai bambu · Termasuk kaca",
+  "description": "Cermin dengan bingkai bambu buatan tangan pengrajin Bamboo Tutul. Ukuran D. 60 – 100 cm. Harga sudah termasuk kaca.",
+  "category": "Mirror",
+  "featured": false,
+  "order": 14,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 60 cm (termasuk kaca)",
+      "price": 375000
+    },
+    {
+      "label": "D. 80 cm (termasuk kaca)",
+      "price": 460000
+    },
+    {
+      "label": "D. 100 cm (termasuk kaca)",
+      "price": 635000
+    }
+  ]
+}

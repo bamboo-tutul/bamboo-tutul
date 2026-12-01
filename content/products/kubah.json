@@ -1,0 +1,21 @@
+{
+  "name": "Kubah",
+  "price": 210000,
+  "material": "Kap lampu · Bambu",
+  "description": "Kap lampu gantung Kubah dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 30 – 40 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
+  "category": "Lampu Gantung",
+  "featured": false,
+  "order": 17,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 30 cm",
+      "price": 210000
+    },
+    {
+      "label": "D. 40 cm",
+      "price": 265000
+    }
+  ]
+}

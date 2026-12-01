@@ -1,0 +1,33 @@
+{
+  "name": "Tampah",
+  "price": 150000,
+  "material": "Kap lampu · Bambu",
+  "description": "Kap lampu gantung Tampah dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 35 – 70 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
+  "category": "Lampu Gantung",
+  "featured": false,
+  "order": 6,
+  "priceEstimated": false,
+  "optionsLabel": "Ukuran",
+  "options": [
+    {
+      "label": "D. 35 cm",
+      "price": 150000
+    },
+    {
+      "label": "D. 40 cm",
+      "price": 180000
+    },
+    {
+      "label": "D. 50 cm",
+      "price": 220000
+    },
+    {
+      "label": "D. 60 cm",
+      "price": 260000
+    },
+    {
+      "label": "D. 70 cm",
+      "price": 310000
+    }
+  ]
+}

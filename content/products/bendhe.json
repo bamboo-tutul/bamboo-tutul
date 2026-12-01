@@ -3,23 +3,23 @@
   "image": "assets/img/products/bendhe.jpg",
   "price": 250000,
   "material": "Kap lampu · Bambu",
-  "description": "Kap lampu gantung Bendhè dari bambu, dibuat tangan oleh pengrajin Bamboo Tutul. Tersedia diameter 40–80 cm. Harga untuk kap lampu bambu saja.",
+  "description": "Kap lampu gantung Bendhè dari bambu, buatan tangan pengrajin Bamboo Tutul. Ukuran D. 40 – 80 cm. Harga untuk kap lampu bambu saja (bamboo lampshade only).",
   "category": "Lampu Gantung",
   "featured": false,
-  "order": 4,
+  "order": 12,
   "priceEstimated": false,
   "optionsLabel": "Ukuran",
   "options": [
     {
-      "label": "Diameter 40 cm",
+      "label": "D. 40 cm",
       "price": 250000
     },
     {
-      "label": "Diameter 60 cm",
+      "label": "D. 60 cm",
       "price": 320000
     },
     {
-      "label": "Diameter 80 cm",
+      "label": "D. 80 cm",
       "price": 385000
     }
   ]
