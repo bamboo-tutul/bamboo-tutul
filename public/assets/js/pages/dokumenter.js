@@ -29,6 +29,22 @@
 
   // Video tersembunyi sampai tombol diklik. Panel terbuka dengan animasi, thumbnail tampil lebih dulu,
   // lalu pemutar YouTube dimuat setelah animasi selesai agar gerakannya tetap halus. Menutup panel menghentikan video.
+  // Teks tombol dan keterangan bingkai dari admin; jika kosong, teks bawaan di HTML tetap dipakai.
+  function applyVideoTexts(site) {
+    const label = videoToggle.querySelector('.documentary-video-toggle-label');
+    const hint = videoToggle.querySelector('.documentary-video-toggle-hint');
+    const caption = videoSection.querySelector('.documentary-video-frame-caption');
+    if (site.documentaryVideoLabel) {
+      label.dataset.labelOpen = site.documentaryVideoLabel;
+      label.textContent = site.documentaryVideoLabel;
+    }
+    if (site.documentaryVideoHint) hint.textContent = site.documentaryVideoHint;
+    if (site.documentaryVideoCaption) caption.textContent = site.documentaryVideoCaption;
+    // Petunjuk dan keterangan boleh dihapus di admin dengan mengisi tanda "-".
+    hint.hidden = site.documentaryVideoHint === '-';
+    caption.hidden = site.documentaryVideoCaption === '-';
+  }
+
   function setupVideo(videoId) {
     if (!videoId) return;
     const thumbnail = video.querySelector('.documentary-video-thumb');
@@ -115,6 +131,7 @@
   store.ready.then(({ site }) => {
     if (site.documentarySteps.length > 0) track.replaceChildren(...site.documentarySteps.map(createStep));
     track.scrollLeft = 0; // jangan pakai posisi geser lama yang dipulihkan browser saat reload
+    applyVideoTexts(site);
     setupVideo(site.documentaryVideoId);
     setupReveal([...(site.documentaryVideoId ? [videoToggle] : []), ...track.children]);
     updateNav();

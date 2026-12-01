@@ -2000,6 +2000,10 @@ body {
   text-align: right;
 }
 
+.documentary-video-frame-caption[hidden] {
+  display: none;
+}
+
 /* Layar video: thumbnail membuka dari tengah, lalu pemutar YouTube memudar masuk di atasnya */
 .documentary-video {
   position: relative;

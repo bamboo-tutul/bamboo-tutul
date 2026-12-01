@@ -242,6 +242,18 @@ content:
         label: Link video YouTube
         description: Satu video landscape (16:9) yang tampil di atas langkah proses, terbuka saat pengunjung menekan tombol "Tonton video proses". Salin link dari tombol Bagikan di YouTube, contoh https://youtu.be/abc123xyz00. Video boleh berstatus "Tidak publik" (unlisted). Kosongkan untuk menyembunyikan video.
         type: string
+      - name: documentaryVideoLabel
+        label: Tulisan tombol video
+        description: Contoh "Tonton video proses". Kosongkan untuk memakai tulisan bawaan.
+        type: string
+      - name: documentaryVideoHint
+        label: Kalimat kecil di bawah tulisan tombol
+        description: Contoh "Lihat langsung pengrajin bekerja di studio". Isi tanda - (strip) untuk menyembunyikan.
+        type: string
+      - name: documentaryVideoCaption
+        label: Keterangan di bawah video
+        description: Tampil di pojok kanan bawah bingkai video, contoh "Proses pembuatan · direkam di studio". Isi tanda - (strip) untuk menyembunyikan.
+        type: string
       - name: documentarySteps
         label: Langkah proses
         description: Nomor 01, 02, ... dibuat otomatis sesuai urutan. Di laptop tampil 4 langkah sekaligus; jika lebih dari 4, pengunjung bisa menggesernya. Geser ikon titik-titik untuk mengubah urutan.

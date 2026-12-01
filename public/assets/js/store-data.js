@@ -179,7 +179,10 @@
       openingHours: text(data.openingHours),
       heroSlides,
       documentarySteps,
-      documentaryVideoId
+      documentaryVideoId,
+      documentaryVideoLabel: text(data.documentaryVideoLabel),
+      documentaryVideoHint: text(data.documentaryVideoHint),
+      documentaryVideoCaption: text(data.documentaryVideoCaption)
     };
   }
 
