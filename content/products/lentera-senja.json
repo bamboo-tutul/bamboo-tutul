@@ -1,0 +1,13 @@
+{
+  "order": 1,
+  "name": "Lentera Gantung Senja",
+  "category": "Dekorasi Rumah",
+  "price": 345000,
+  "material": "Anyaman tangan · Bambu alami",
+  "description": "Terinspirasi dari bayangan dedaunan bambu saat matahari terbenam, lentera gantung ini dirangkai menggunakan bilah bambu petung yang telah melalui proses pengeringan alami selama tiga minggu. Setiap celah anyamannya dirancang untuk membiaskan cahaya lampu hangat secara lembut ke seluruh dinding ruangan, menciptakan suasana tenang dan intim setelah hari yang panjang. Cocok ditempatkan di atas meja makan, sudut baca, maupun teras semi-terbuka agar nuansa alam selalu terasa dekat di dalam hunian Anda.",
+  "image": "assets/img/products/01-lentera-senja.svg",
+  "featured": true,
+  "priceEstimated": false,
+  "optionsLabel": "",
+  "options": []
+}

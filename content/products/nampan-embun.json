@@ -1,0 +1,13 @@
+{
+  "order": 6,
+  "name": "Nampan Saji Embun",
+  "category": "Peralatan Saji",
+  "price": 165000,
+  "material": "Anyaman tangan · Serat alami",
+  "description": "Nampan saji beranyam tangan dengan serat alami, praktis untuk menyajikan hidangan sekaligus menjadi aksen dekoratif.",
+  "image": "assets/img/products/06-nampan-embun.svg",
+  "featured": false,
+  "priceEstimated": false,
+  "optionsLabel": "",
+  "options": []
+}

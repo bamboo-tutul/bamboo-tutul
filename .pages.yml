@@ -18,78 +18,82 @@ media:
 content:
   - name: produk
     label: Produk
-    type: file
-    path: public/data/products.json
+    type: collection
+    path: content/products
     format: json
+    # Nama file = slug (alamat halaman produk), dibuat dari nama produk saat pertama kali disimpan
+    # dan tidak berubah walau nama produk diedit, agar tautan dan keranjang pembeli tetap aman.
+    filename:
+      template: '{primary}.json'
+      field: create
+    view:
+      fields: [name, price, category, featured, order]
+      primary: name
+      sort: [order, name, price]
+      search: [name, category, material]
+      default:
+        sort: order
+        order: asc
     fields:
-      - name: products
-        label: Daftar produk
-        description: Urutan di sini = urutan tampil di katalog (nomor 01, 02, ... dibuat otomatis). Geser ikon titik-titik untuk mengubah urutan.
+      - name: name
+        label: Nama produk
+        type: string
+        required: true
+      - name: image
+        label: Foto produk
+        description: JPG/PNG/WebP, lebar sekitar 1200px, ukuran di bawah 300 KB.
+        type: image
+        options:
+          media: produk
+      - name: price
+        label: Harga (Rupiah)
+        description: Angka saja tanpa titik, contoh 345000. Jika produk punya pilihan varian, harga diambil dari varian.
+        type: number
+      - name: category
+        label: Kategori
+        description: Tampil di etalase beranda, contoh "Perabotan".
+        type: string
+      - name: material
+        label: Material
+        description: Contoh "Anyaman tangan · Bambu alami".
+        type: string
+      - name: description
+        label: Deskripsi
+        type: text
+      - name: featured
+        label: Tampilkan di beranda (Kurasi Pilihan)
+        type: boolean
+        default: false
+      - name: order
+        label: Urutan tampil
+        description: Angka kecil tampil lebih dulu di katalog dan beranda. Kosongkan agar tampil paling akhir.
+        type: number
+      - name: priceEstimated
+        label: Harga masih estimasi
+        type: boolean
+        default: false
+      - name: optionsLabel
+        label: Judul pilihan varian
+        description: Contoh "Ukuran & finishing". Kosongkan jika tidak ada varian.
+        type: string
+      - name: options
+        label: Pilihan varian
+        description: Kosongkan jika produk tidak punya varian.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: '{index}. {fields.name}'
+            summary: '{fields.label} — Rp {fields.price}'
         fields:
-          - name: name
-            label: Nama produk
+          - name: label
+            label: Nama pilihan
+            description: Contoh "Diameter 20 cm · Natural tanpa coating".
             type: string
             required: true
-          - name: slug
-            label: Slug (alamat halaman)
-            description: Boleh dikosongkan, nanti dibuat otomatis dari nama. Jika diisi, gunakan huruf kecil, angka, dan tanda hubung, contoh "kursi-santai-kala". Isi slug agar alamat halaman tetap sama walau nama produk diganti.
-            type: string
-          - name: category
-            label: Kategori
-            description: Tampil di etalase beranda, contoh "Perabotan".
-            type: string
           - name: price
-            label: Harga (Rupiah)
-            description: Angka saja tanpa titik, contoh 345000. Jika produk punya pilihan varian, harga diambil dari varian.
+            label: Harga pilihan ini (Rupiah)
             type: number
-          - name: material
-            label: Material
-            description: Contoh "Anyaman tangan · Bambu alami".
-            type: string
-          - name: description
-            label: Deskripsi
-            type: text
-          - name: image
-            label: Foto produk
-            description: JPG/PNG/WebP, lebar sekitar 1200px, ukuran di bawah 300 KB.
-            type: image
-            options:
-              media: produk
-          - name: featured
-            label: Tampilkan di beranda (Kurasi Pilihan)
-            type: boolean
-            default: false
-          - name: priceEstimated
-            label: Harga masih estimasi
-            type: boolean
-            default: false
-          - name: optionsLabel
-            label: Judul pilihan varian
-            description: Contoh "Ukuran & finishing". Kosongkan jika tidak ada varian.
-            type: string
-          - name: options
-            label: Pilihan varian
-            description: Kosongkan jika produk tidak punya varian.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{fields.label} — Rp {fields.price}'
-            fields:
-              - name: label
-                label: Nama pilihan
-                description: Contoh "Diameter 20 cm · Natural tanpa coating".
-                type: string
-                required: true
-              - name: price
-                label: Harga pilihan ini (Rupiah)
-                type: number
-                required: true
+            required: true
 
   - name: pengaturan
     label: Pengaturan situs

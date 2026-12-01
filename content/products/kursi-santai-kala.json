@@ -1,0 +1,13 @@
+{
+  "order": 2,
+  "name": "Kursi Santai Kala",
+  "category": "Perabotan",
+  "price": 1250000,
+  "material": "Bambu petung · Sambungan pasak",
+  "description": "Dirancang dengan sudut kemiringan sandaran yang mengikuti lekuk alami tulang punggung, Kursi Santai Kala memadukan rangka batang bambu utuh berdiameter presisi dengan dudukan anyaman rapat yang lentur namun kokoh. Tanpa menggunakan sambungan paku logam yang merusak serat kayu, seluruh konstruksinya dikunci memakai pasak bambu tradisional dan dilapisi minyak alami berbasis nabati agar permukaannya tetap halus, sejuk saat disentuh, serta tahan terhadap perubahan cuaca ruangan.",
+  "image": "assets/img/products/02-kursi-santai-kala.svg",
+  "featured": true,
+  "priceEstimated": false,
+  "optionsLabel": "",
+  "options": []
+}

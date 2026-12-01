@@ -1,0 +1,50 @@
+{
+  "order": 8,
+  "name": "Keranjang Rimbun",
+  "category": "Penyimpanan",
+  "price": 240000,
+  "material": "Anyaman silang · Bambu tua",
+  "description": "Keranjang anyaman silang dari bambu tua untuk membantu menyimpan barang kecil dengan tampilan alami.",
+  "image": "assets/img/products/08-keranjang-rimbun.svg",
+  "featured": false,
+  "priceEstimated": true,
+  "optionsLabel": "Ukuran & finishing",
+  "options": [
+    {
+      "label": "Diameter 20 cm · Natural tanpa coating",
+      "price": 240000
+    },
+    {
+      "label": "Diameter 20 cm · Clear matte berbasis air",
+      "price": 265000
+    },
+    {
+      "label": "Diameter 20 cm · Cokelat tua",
+      "price": 275000
+    },
+    {
+      "label": "Diameter 25 cm · Natural tanpa coating",
+      "price": 300000
+    },
+    {
+      "label": "Diameter 25 cm · Clear matte berbasis air",
+      "price": 325000
+    },
+    {
+      "label": "Diameter 25 cm · Cokelat tua",
+      "price": 335000
+    },
+    {
+      "label": "Diameter 30 cm · Natural tanpa coating",
+      "price": 360000
+    },
+    {
+      "label": "Diameter 30 cm · Clear matte berbasis air",
+      "price": 385000
+    },
+    {
+      "label": "Diameter 30 cm · Cokelat tua",
+      "price": 395000
+    }
+  ]
+}
