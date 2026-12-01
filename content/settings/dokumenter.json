@@ -5,20 +5,20 @@
   "documentaryVideoCaption": "Proses pembuatan · direkam di studio",
   "documentarySteps": [
     {
-      "title": "Memilih bahan",
-      "description": "Bambu dipilih dengan memperhatikan karakter serat dan kebutuhan bentuk dari karya yang akan dibuat."
+      "title": "Pemotongan & Penyesetan",
+      "description": "Bambu pilihan dipotong secara manual dan disayat tipis (seset) untuk menghasilkan bilah yang presisi dan siap olah."
     },
     {
-      "title": "Menyiapkan bentuk",
-      "description": "Bahan dipersiapkan dan disesuaikan agar siap dirangkai, tanpa menghilangkan keunikan serat alaminya."
+      "title": "Pembentukan & Ukiran",
+      "description": "Bilah bambu direkatkan dan dibentuk sesuai desain pesanan, lalu dipercantik dengan detail ukiran atau pola khusus."
     },
     {
-      "title": "Merangkai dengan tangan",
-      "description": "Teknik anyam dan sambungan dikerjakan dengan cermat untuk membentuk karya yang fungsional."
-    },
-    {
-      "title": "Sentuhan akhir",
+      "title": "Penghalusan & Finishing",
       "description": "Finishing menjadi tahap akhir untuk menonjolkan keindahan bahan dan menyiapkan karya untuk digunakan."
+    },
+    {
+      "title": "Anti Jamur & Penjemuran: ",
+      "description": "Produk dilapisi cairan anti-jamur demi ketahanan ekstra, lalu dijemur secara bertahap dengan total waktu produksi 3–7 hari tergantung pada cuaca."
     }
   ]
 }
