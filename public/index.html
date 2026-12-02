@@ -140,7 +140,7 @@
 
       <div id="showcaseList"></div>
 
-      <template id="showcaseItemTemplate">
+    <template id="showcaseItemTemplate">
         <a class="showcase-item row align-items-center g-4 g-lg-5">
           <div class="col-lg-6">
             <div class="showcase-img-frame">
@@ -150,18 +150,19 @@
           <div class="col-lg-6">
             <div class="showcase-text-area">
               <span class="showcase-category"></span>
-              <h3 class="showcase-title"></h3>
-              <p class="showcase-price"></p>
-
+              <!-- Pembungkus baru untuk judul dan harga -->
+              <div class="showcase-header">
+                <h3 class="showcase-title"></h3>
+                <p class="showcase-price"></p>
+              </div>
               <div class="showcase-desc-fade">
                 <p></p>
-              </div>
-
+              </div>  
               <span class="showcase-cta-link">Lihat detail karya <span class="arrow">&rsaquo;</span></span>
             </div>
           </div>
         </a>
-      </template>
+     </template>
 
     </div>
   </section>
