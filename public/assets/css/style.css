@@ -442,13 +442,22 @@ body {
   margin-bottom: 0.4rem;
 }
 
+.showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
 .showcase-title {
   font-family: 'Outfit', sans-serif;
   font-weight: 600;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   color: var(--text-wood);
   letter-spacing: -0.02em;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;
   transition: color 0.25s ease;
 }
 
@@ -461,7 +470,8 @@ body {
   font-weight: 500;
   font-size: 1.05rem;
   color: var(--text-muted-wood);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0;
+  white-space: nowrap;
 }
 
 /* Efek Deskripsi Terpotong dengan Fade/Blur Halus di Bagian Bawah */
