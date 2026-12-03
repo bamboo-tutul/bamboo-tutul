@@ -2,30 +2,30 @@
   "heroSlides": [
     {
       "image": "assets/img/hero/workshop-bubut.jpg",
-      "alt": "Pengrajin membubut bambu dengan mesin di workshop Bamboo Tutul",
-      "heading": "Kap Lampu Bambu Buatan Tangan",
-      "subheadline": "Dibentuk satu per satu di workshop kami di Magelang.",
-      "caption": "Setiap kap lampu melalui proses bubut, rakit, dan finishing oleh pengrajin lokal.",
+      "heading": "Kerajinan Bambu Buatan Tangan",
+      "subheadline": "Dibentuk perlahan dengan ketelitian",
+      "caption": "Setiap kerajinan tak pernah larut dari perkembangan zaman",
       "buttonLabel": "Lihat katalog",
-      "buttonLink": "katalog.html"
+      "buttonLink": "katalog.html",
+      "alt": "Pengrajin membubut bambu dengan mesin di workshop Bamboo Tutul"
     },
     {
       "image": "assets/img/hero/pengrajin-bambu.jpg",
-      "alt": "Pengrajin merapikan kap lampu bambu di workshop",
       "heading": "Kriya Tangan Lokal",
       "subheadline": "Setiap bilah menyimpan cerita ketekunan pengrajin.",
       "caption": "Proses pengolahan alami dari pemilihan batang hingga sentuhan akhir.",
       "buttonLabel": "Lihat dokumenter",
-      "buttonLink": "dokumenter.html"
+      "buttonLink": "dokumenter.html",
+      "alt": "Pengrajin merapikan kap lampu bambu di workshop"
     },
     {
       "image": "assets/img/hero/kap-lampu-dijemur.jpg",
-      "alt": "Deretan kap lampu bambu yang sedang dijemur",
       "heading": "Koleksi Lampu Gantung",
       "subheadline": "Eclipse, Kèndhil, Cincin, dan model lainnya.",
       "caption": "Tersedia berbagai ukuran, mulai diameter 25 cm. Pesan langsung lewat WhatsApp.",
       "buttonLabel": "Jelajahi koleksi",
-      "buttonLink": "katalog.html"
+      "buttonLink": "katalog.html",
+      "alt": "Deretan kap lampu bambu yang sedang dijemur"
     }
   ]
 }
