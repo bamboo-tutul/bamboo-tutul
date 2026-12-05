@@ -498,6 +498,20 @@ body.locked .lobby-wrapper {
     text-overflow: ellipsis;
 }
 
+.player-name1 {
+    background-color: rgba(236, 232, 225, 0.95);
+    color: var(--val-dark);
+    font-family: 'Teko', sans-serif;
+    font-size: 1.0rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    padding: 4px 8px 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 .player-title {
     background-color: rgba(15, 25, 35, 0.92);
     color: rgba(236, 232, 225, 0.85);
