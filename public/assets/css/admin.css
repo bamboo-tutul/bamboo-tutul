@@ -502,8 +502,8 @@ body.locked .lobby-wrapper {
     background-color: rgba(236, 232, 225, 0.95);
     color: var(--val-dark);
     font-family: 'Teko', sans-serif;
-    font-size: 1.0rem;
-    font-weight: 500;
+    font-size: 1.1rem;
+    font-weight: 700;
     letter-spacing: 1px;
     line-height: 1.1;
     padding: 4px 8px 2px;
